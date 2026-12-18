@@ -541,7 +541,7 @@ let curHome=false;
 let backFn=null;
 window.__back=function(){if(run){quitRun();return true}if(backFn){const f=backFn;backFn=null;f();return true}if(!curHome){go('hoy');return true}return false};
 function show(html){stopAudio();stopRecording();document.querySelector('body > .actionbar')?.remove();curHome=false;backFn=null;const v=$('#view');v.className='';v.innerHTML=html;const actions=v.querySelector('.actionbar');if(actions)document.body.appendChild(actions);void v.offsetWidth;v.className='view';window.scrollTo(0,0)}
-function go(t,s){if(run&&run.iv)clearInterval(run.iv);if(rIv){clearInterval(rIv);rIv=null}run=null;document.body.classList.remove('focus');tab=t;sub=s||null;renderNav();({hoy:vHoy,aprender:vLearn,practicar:vPractice,progreso:vStats,ajustes:vSettings})[t](s)}
+function go(t,s){if(run&&run.iv)clearInterval(run.iv);if(rIv){clearInterval(rIv);rIv=null}run=null;document.body.classList.remove('focus');tab=t;sub=s||null;renderNav();({hoy:vHoy,aprender:vLearn,practicar:vPractice,progreso:vStats,ajustes:vSettings})[t](s);remSync()}
 /* ================= HOY ================= */
 function nextUnit(){
  const us=unitsOf(S.level),weakUs=us.filter(u=>{const v=S.stats[u.id]||S.stats[u.t];return v&&v.n>=3&&v.ok/v.n<.7});
@@ -557,6 +557,7 @@ function vHoy(){
  ${n?`<button class="tile" onclick="teach('${n.u.id}')"><div class="ico" style="--c:var(--${n.u.l.toLowerCase()})">${ic(unitIcon(n.u))}</div><div class="t"><b>2 · ${esc(n.u.t)}</b><span class="mut">${n.u.l} · ${n.why}</span></div>${ic('right')}</button>`:''}
  <button class="tile" onclick="go('practicar')"><div class="ico">${ic('pen')}</div><div class="t"><b>3 · Producción</b><span class="mut">Escritura o speaking, 2–3 veces por semana</span></div>${ic('right')}</button>
  ${vDueAll()?`<button class="tile" onclick="vVoc()"><div class="ico">${ic('book')}</div><div class="t"><b>Vocabulario</b><span class="mut">${vDueAll()} tarjetas para repasar hoy</span></div>${ic('right')}</button>`:''}</div>`;
+ h+=remAsk();
  if(finalReady(S.level)&&!S.passed[S.level])h+=`<div class="card"><button class="tile" onclick="lvSel='${S.level}';go('aprender')"><div class="ico">${ic('target')}</div><div class="t"><b>Examen final ${S.level} desbloqueado</b><span class="mut">Apruébalo para pasar al siguiente nivel</span></div>${ic('right')}</button></div>`;
  const w=weak();if(w.length)h+=`<div class="card"><h3>Puntos débiles</h3><p class="mut">Menos del 70 % de aciertos:</p><div class="row" style="margin-top:6px">${w.slice(0,5).map(x=>`<span class="chip">${esc(x.c)} · ${x.p}%</span>`).join('')}</div></div>`;
  h+=`<div class="card"><button class="tile" onclick="vReal()"><div class="ico">${ic('file')}</div><div class="t"><b>Exámenes reales</b><span class="mut">Material oficial de Cambridge y corrección</span></div>${ic('right')}</button>
@@ -1013,6 +1014,7 @@ function vSettings(){
  <select id="vsel" onchange="setVoice(this.value)" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surf);color:var(--ink);margin-bottom:10px"><option value="">Voz por defecto del móvil</option></select>
  <button class="btn sm" onclick="speak('The quick brown fox jumps over the lazy dog.')">${ic('vol')} Probar voz</button></div>
  ${updCard()}
+ ${remCard()}
  <div class="card"><h3>Nivel de partida</h3><div class="seg" style="margin-top:8px">${ORD.map(x=>`<button class="${S.level===x?'on':''}" onclick="S.level='${x}';save();vSettings();renderNav()">${x}</button>`).join('')}</div><button class="btn sm" onclick="placement()">Repetir el diagnóstico</button></div>
  <div class="card"><h3>Copia de seguridad</h3><p class="mut sm">Tu progreso se guarda solo en este dispositivo. Si desinstalas la app, se pierde: copia el código y guárdalo (por ejemplo, en una nota).</p>
  <div class="row"><button class="btn sm" onclick="bkExport()">${ic('down')} Exportar</button><button class="btn sm" onclick="bkImport()">Importar</button></div><textarea id="bk" rows="4" style="display:none;margin-top:10px;font-size:.8rem" spellcheck="false"></textarea><div id="bkb" style="margin-top:8px"></div></div>
@@ -1069,6 +1071,32 @@ window.__updProgress=p=>{UPD.pct=p;updRefresh()};
 window.__updDone=r=>{if(r.ok){UPD.state='ready'}else{UPD.state='idle';UPD.msg=r.error||'Falló la descarga.'}updRefresh()};
 function updInstall(){if(!APP.canInstall()){UPD.msg='Android pide permiso para instalar: actívalo para Ascenso y vuelve a pulsar «Instalar ahora».';updRefresh();APP.allowInstall();return}APP.install()}
 if(APP){let last=0;try{last=+localStorage.getItem('ascenso-lastcheck')||0}catch(e){}if(Date.now()-last>6*36e5)setTimeout(()=>{UPD.state='checking';APP.checkUpdate()},1500)}
+/* ================= AVISOS DE REPASO (solo en la app de Android) ================= */
+const REM=!!(window.AscensoApp&&window.AscensoApp.remGet);
+let remMsg='';
+function remCfg(){try{return JSON.parse(AscensoApp.remGet())}catch(e){return {on:false,h:19,m:0,every:1,asked:true,allowed:true}}}
+/* Resumen para el aviso: repasos que vencen cada uno de los 7 días siguientes, siguiente lección y último día de estudio. */
+function remSnap(){const t=Date.now(),days=[...Array(7)].map((_,k)=>new Date(t+k*864e5).toISOString().slice(0,10)),ds=[];
+ U.filter(inLvl).forEach(u=>u.q.forEach((q,i)=>{const c=S.cards[qid(u,i)];if(c&&c.due)ds.push(c.due)}));
+ Object.values(S.vocc||{}).forEach(c=>{if(c&&c.due)ds.push(c.due)});
+ const n=nextUnit();return {day:days[0],due:days.map(d=>ds.filter(x=>x<=d).length),lesson:n?n.u.t:'',level:S.level,pct:mastery(S.level),last:S.hist.reduce((a,h)=>h.d>a?h.d:a,'')}}
+function remSync(){if(REM)try{AscensoApp.remData(JSON.stringify(remSnap()))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)remSync()});
+function remSave(p){const c=Object.assign(remCfg(),p);remMsg='';remSync();AscensoApp.remSet(!!c.on,c.h|0,c.m|0,c.every|0);remRefresh()}
+window.__remPerm=ok=>{if(!ok)remMsg='Sin el permiso de notificaciones no puedo avisarte. Puedes darlo en los ajustes de Android.';remRefresh();if(tab==='hoy'&&!run&&!sub)vHoy()};
+function remTest(){remSync();remMsg=AscensoApp.remTest()?'Aviso enviado: míralo en la barra de notificaciones.':'Android no deja mostrar avisos de Ascenso. Actívalos en los ajustes de Android.';remRefresh()}
+function remRefresh(){const b=$('#rembox');if(b)b.outerHTML=remCard()}
+function remCard(){if(!REM)return'';const c=remCfg(),hh=String(c.h).padStart(2,'0')+':'+String(c.m).padStart(2,'0'),blq=(c.on&&!c.allowed)||/ajustes de Android/.test(remMsg);
+ return `<div class="card" id="rembox"><h3>Recordatorios</h3><p class="mut sm">Un aviso a la hora que elijas con tus repasos pendientes o la siguiente lección. Si ese día ya has estudiado, no te avisa.</p>
+ <div class="seg" style="margin-top:8px"><button class="${c.on?'':'on'}" onclick="remSave({on:false})">Apagados</button><button class="${c.on?'on':''}" onclick="remSave({on:true})">Activados</button></div>
+ ${c.on?`<div class="mut sm" style="margin:12px 0 4px">Hora del aviso</div><input type="time" value="${hh}" aria-label="Hora del aviso" onchange="if(this.value){const p=this.value.split(':');remSave({h:+p[0],m:+p[1]})}" style="width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surf);color:var(--ink)">
+ <div class="mut sm" style="margin:12px 0 4px">Frecuencia</div><div class="seg">${[[1,'Cada día'],[2,'Cada 2 días'],[3,'Cada 3 días']].map(([v,l])=>`<button class="${c.every===v?'on':''}" onclick="remSave({every:${v}})">${l}</button>`).join('')}</div>
+ <button class="btn sm" onclick="remTest()">Probar aviso</button>`:''}
+ ${blq?`<p class="sm" style="color:var(--bad);margin:10px 0 6px">Android tiene bloqueadas las notificaciones de Ascenso.</p><button class="btn sm" onclick="AscensoApp.remOpenSettings()">Abrir ajustes de Android</button>`:''}
+ ${remMsg&&!blq?`<p class="mut sm" style="margin-top:8px">${esc(remMsg)}</p>`:''}</div>`}
+/* Pregunta una sola vez en «Hoy», después del diagnóstico. */
+function remAsk(){if(!REM||!S.placed)return'';const c=remCfg();if(c.asked||c.on)return'';
+ return `<div class="card"><h3>¿Te aviso para repasar?</h3><p class="mut">Un aviso al día a las 19:00 con lo que te toca repasar. Repasar justo antes de olvidar es lo que fija lo aprendido. Puedes cambiar la hora o quitarlo en Ajustes.</p><div class="row"><button class="btn pri" onclick="remSave({on:true,h:19,m:0,every:1});vHoy()">Sí, avísame</button><button class="btn ghost" onclick="AscensoApp.remAsked();vHoy()">Ahora no</button></div></div>`}
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.AscensoApp)navigator.serviceWorker.register('sw.js').catch(()=>{});
 applySet();
 go('hoy');

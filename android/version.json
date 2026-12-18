@@ -1,10 +1,11 @@
 {
- "versionCode": 25,
- "versionName": "2.5.0",
+ "versionCode": 26,
+ "versionName": "2.6.0",
  "apk": "Ascenso.apk",
- "size": 45408045,
- "sha256": "d1031807feefaa8ed08d2e51720cd8c85f9f42f82e24aa05d0f52e12e62bf30b",
+ "size": 45415698,
+ "sha256": "db7177364727188f5a1ffa846c7bb3320271d21b84b3fe2bef8ed1246dc75706",
  "notes": [
-  "Seis temas nuevos con interfaz propia: Arcade, Gaceta, Cómic, Agenda de piel, Estación espacial y Holograma"
+  "Recordatorios para repasar: un aviso a la hora que elijas con tus repasos pendientes o la siguiente lección",
+  "Si ese día ya has estudiado, no te avisa. Se configura en Ajustes"
  ]
 }
