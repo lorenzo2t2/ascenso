@@ -1,11 +1,10 @@
 {
- "versionCode": 26,
- "versionName": "2.6.0",
+ "versionCode": 27,
+ "versionName": "2.7.0",
  "apk": "Ascenso.apk",
- "size": 45415698,
- "sha256": "db7177364727188f5a1ffa846c7bb3320271d21b84b3fe2bef8ed1246dc75706",
+ "size": 45419102,
+ "sha256": "6bf7472978ba41806513fb497c4477b0549fda62fce9547495b3b5ddf3159183",
  "notes": [
-  "Recordatorios para repasar: un aviso a la hora que elijas con tus repasos pendientes o la siguiente lección",
-  "Si ese día ya has estudiado, no te avisa. Se configura en Ajustes"
+  "Cuatro interfaces modernas: Nítido, Medianoche, Tonal y Suave, cada una con su pantalla Hoy y su lista de lecciones"
  ]
 }

@@ -444,6 +444,97 @@ body:has(> .actionbar){padding-bottom:140px}
 .hx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hxb{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(155,184,255,.14),rgba(92,242,230,.05) 60%,rgba(255,92,220,.08));border:1px solid rgba(92,242,230,.4);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
 .hxb b{font-size:.92rem;overflow-wrap:anywhere}.hxb span{font-size:.78rem;color:var(--mut)}.hxb>div{color:var(--pri)}
+/* ===== Interfaces modernas: Nítido, Medianoche, Tonal y Suave ===== */
+:root[data-skin="nitido"]{--bg:#fafafa;--surf:#ffffff;--surf2:#f1f1f4;--ink:#0b0b0f;--mut:#5c5d66;--line:#e4e4e9;--sh:0 1px 2px rgba(0,0,0,.04);--pri:#2b59ff;--pri-ink:#fff;--ok:#0f8a5f;--bad:#d4372c;--r:16px;--rb:10px;--rb2:12px;--rh:20px;color-scheme:light}
+:root[data-skin="medianoche"]{--bg:#0a0b0f;--surf:#13151b;--surf2:#1b1e27;--ink:#ececf1;--mut:#9ca1b2;--line:#262a35;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.35);--pri:#8b97ff;--pri-ink:#0a0b0f;--ok:#3ddc97;--bad:#ff6b6b;--b1:#2fbf7f;--b2:#5b7cff;--c1:#a979ff;--c2:#ff8a4c;--r:14px;--rb:10px;--rb2:12px;--rh:18px;color-scheme:dark}
+:root[data-skin="tonal"]{--bg:#f8f2fb;--surf:#ffffff;--surf2:#ede6f3;--ink:#1d1b20;--mut:#4a4551;--line:#e6dfec;--sh:0 1px 3px rgba(60,40,90,.08);--pri:#6750a4;--pri-ink:#fff;--ok:#1f7a4d;--bad:#b3261e;--r:28px;--rb:999px;--rb2:20px;--rh:32px;color-scheme:light}
+:root[data-skin="suave"]{--bg:#e7ecf3;--surf:#e7ecf3;--surf2:#dfe5ee;--ink:#253043;--mut:#566479;--line:transparent;--sh:7px 7px 16px #c4ccd9,-7px -7px 16px #ffffff;--pri:#3f6cf0;--pri-ink:#fff;--ok:#16825a;--bad:#c8382f;--r:22px;--rb:16px;--rb2:18px;--rh:30px;color-scheme:light}
+:root[data-skin="medianoche"] body{background:radial-gradient(900px 420px at 80% -10%,rgba(139,151,255,.16),transparent 60%),var(--bg)}
+/* tarjetas */
+:root[data-card="flat"] .card,:root[data-card="flat"] .gt{box-shadow:none}
+:root[data-card="edge"] .card,:root[data-card="edge"] .gt{background:linear-gradient(180deg,#161922,#12141a);border-color:#262a35}
+:root[data-card="tonal"] .card{border:0;background:var(--surf);box-shadow:var(--sh)}
+:root[data-card="soft"] .card,:root[data-card="soft"] .gt{border:0;box-shadow:var(--sh)}
+:root[data-skin="suave"] .btn,:root[data-skin="suave"] .icon{border:0;box-shadow:5px 5px 11px #c4ccd9,-5px -5px 11px #fff}
+:root[data-skin="suave"] .btn:active,:root[data-skin="suave"] .seg{box-shadow:inset 4px 4px 9px #c4ccd9,inset -4px -4px 9px #fff}
+:root[data-skin="suave"] .btn.pri{box-shadow:5px 5px 12px #b9c3d4,-5px -5px 12px #fff}
+:root[data-skin="suave"] .seg{background:var(--bg)}:root[data-skin="suave"] .seg button.on{box-shadow:4px 4px 9px #c4ccd9,-4px -4px 9px #fff;background:var(--bg)}
+:root[data-skin="suave"] .opt{border:0;box-shadow:5px 5px 11px #c4ccd9,-5px -5px 11px #fff}:root[data-skin="suave"] .opt.sel,:root[data-skin="suave"] .opt.right,:root[data-skin="suave"] .opt.wrong{box-shadow:inset 3px 3px 8px rgba(0,0,0,.12),inset -3px -3px 8px #fff;border:2px solid var(--pri)}
+:root[data-skin="suave"] .opt.right{border-color:var(--ok)}:root[data-skin="suave"] .opt.wrong{border-color:var(--bad)}
+:root[data-skin="tonal"] .opt{border:0;background:var(--surf2)}:root[data-skin="tonal"] .seg{border-radius:999px;background:var(--surf2)}:root[data-skin="tonal"] .seg button{border-radius:999px}
+:root[data-skin="tonal"] .seg button.on{background:#e8def8;color:#21005d;box-shadow:none}
+:root[data-skin="nitido"] .btn.pri{background:var(--ink);color:#fff}:root[data-skin="nitido"] .seg{background:var(--surf2)}
+:root[data-skin="nitido"] h2,:root[data-skin="nitido"] h3{letter-spacing:-.02em}
+:root[data-skin="medianoche"] .opt{background:var(--surf2);border-color:var(--line)}:root[data-skin="medianoche"] .btn{background:var(--surf2)}:root[data-skin="medianoche"] .btn.pri{background:var(--pri);color:var(--pri-ink)}
+/* cabeceras */
+:root[data-skin="nitido"] .hero,:root[data-skin="tonal"] .hero{background:transparent;color:var(--ink);box-shadow:none;padding:6px 2px 4px}
+:root[data-skin="medianoche"] .hero{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+:root[data-skin="suave"] .hero{background:var(--bg);color:var(--ink);box-shadow:var(--sh)}
+/* menús abajo */
+:root[data-skin="nitido"] .nav{background:rgba(255,255,255,.92);border-top:1px solid var(--line)}
+:root[data-skin="nitido"] .nav button.on{color:var(--ink)}:root[data-skin="nitido"] .nav button.on::before{background:var(--ink);width:18px}
+:root[data-skin="medianoche"] .nav{background:rgba(10,11,15,.88);border-top:1px solid var(--line)}
+:root[data-skin="medianoche"] .nav button.on{color:var(--ink)}:root[data-skin="medianoche"] .nav button.on svg{filter:drop-shadow(0 0 6px var(--pri));color:var(--pri)}:root[data-skin="medianoche"] .nav button.on::before{background:var(--pri);box-shadow:0 0 10px var(--pri)}
+:root[data-skin="tonal"] .nav{background:#f3edf7;border-top:0;padding-top:10px}
+:root[data-skin="tonal"] .nav button.on::before{display:none}:root[data-skin="tonal"] .nav button{color:var(--mut);gap:4px}
+:root[data-skin="tonal"] .nav button svg{padding:4px 18px;box-sizing:content-box;border-radius:999px}:root[data-skin="tonal"] .nav button.on{color:#1d1b20}:root[data-skin="tonal"] .nav button.on svg{background:#e8def8}
+:root[data-skin="suave"] .nav{background:var(--bg);border:0;box-shadow:var(--sh)}
+:root[data-skin="suave"] .nav button.on{background:var(--bg);box-shadow:inset 3px 3px 7px #c4ccd9,inset -3px -3px 7px #fff;color:var(--pri)}
+/* Nítido */
+.nt-d{font-size:.8rem;color:var(--mut)}.nt-d::first-letter{text-transform:uppercase}
+.nt-h{font-size:2rem;line-height:1.1;letter-spacing:-.035em;margin:4px 0 6px;font-weight:750}
+.nt-s{color:var(--mut);margin:0 0 6px}
+.nt-line{height:4px;border-radius:4px;background:var(--surf2);overflow:hidden;margin:10px 0 2px}.nt-line i{display:block;height:100%;background:var(--pri)}
+.nt-go{display:block;width:100%;text-align:left;background:#0b0b0f;color:#fff;border:0;border-radius:20px;padding:18px;margin:6px 0 14px;font:inherit;cursor:pointer}
+.nt-go small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;opacity:.7}.nt-go b{display:block;font-size:1.35rem;letter-spacing:-.02em;margin:6px 0 4px}.nt-go span{opacity:.8;font-size:.9rem}
+.nt-go em{display:inline-flex;margin-top:14px;font-style:normal;background:#fff;color:#0b0b0f;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem}
+.nt-r{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:13px 2px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.nt-r:first-child{border-top:0}.nt-r .n{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.8rem;width:22px;flex:none}
+.nt-r .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nt-r .t span{color:var(--mut);font-size:.85rem}
+.nt-r .pb{width:54px;height:4px;border-radius:4px;background:var(--surf2);overflow:hidden;flex:none}.nt-r .pb i{display:block;height:100%;background:var(--pri)}
+.nt-r .p{font-variant-numeric:tabular-nums;font-size:.8rem;color:var(--mut);width:36px;text-align:right;flex:none}
+/* Medianoche */
+.mn-h{display:flex;flex-direction:column-reverse;gap:2px}.mn-h h2{font-size:1.35rem}
+.mn-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mn-k div{background:var(--surf2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.mn-k b{display:block;font:600 1.45rem/1.1 ui-monospace,"Cascadia Code",Consolas,monospace;color:var(--ink)}.mn-k span{font-size:.72rem;color:var(--mut)}
+.mn-k div:first-child b{color:var(--pri)}
+.mn-r{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-radius:12px;padding:12px 10px;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mn-r:hover,.mn-r:focus-visible{background:var(--surf2)}
+.mn-r .i0{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 16%,transparent);color:var(--pri);flex:none}
+.mn-r .t{flex:1;min-width:0;display:flex;flex-direction:column}.mn-r .t span{color:var(--mut);font-size:.84rem}
+.mn-r kbd{font:500 .7rem ui-monospace,Consolas,monospace;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:2px 6px;flex:none}
+.mn-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mn-c{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surf2);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.mn-c .n{font:500 .72rem ui-monospace,Consolas,monospace;color:var(--mut)}.mn-c b{font-size:.92rem;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.mn-c .pb{height:3px;border-radius:3px;background:#262a35;overflow:hidden}.mn-c .pb i{display:block;height:100%;background:var(--pri);box-shadow:0 0 8px var(--pri)}
+.mn-c.ok .pb i{background:var(--ok);box-shadow:0 0 8px var(--ok)}.mn-c .p{font-size:.75rem;color:var(--mut)}
+/* Tonal */
+.tn-top{display:flex;align-items:center;gap:16px;background:#e8def8;color:#21005d;border-radius:32px;padding:18px;margin-bottom:14px}
+.tn-top h2{font-size:1.35rem}.tn-top .mut{color:#4a3a73;opacity:1}.tn-top>div:first-child{color:#6750a4;flex:none}
+.tn-sw{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 0 6px;scrollbar-width:none}
+.tn-sw::-webkit-scrollbar{display:none}.tn-sw::after{content:"";flex:0 0 4px}
+.tn-cd{flex:0 0 72%;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;text-align:left;border:0;border-radius:28px;padding:18px;min-height:150px;font:inherit;cursor:pointer}
+.tn-cd .ii{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.65);margin-bottom:auto}
+.tn-cd b{font-size:1.1rem;line-height:1.25}.tn-cd span{font-size:.86rem;opacity:.85}
+.tn-c0{background:#d0bcff;color:#21005d}.tn-c1{background:#c2efd8;color:#00391f}.tn-c2{background:#ffd8c4;color:#3b1300}.tn-c3{background:#cde5ff;color:#001d33}
+.tn-dots{display:flex;gap:6px;justify-content:center;margin:0 0 12px}.tn-dots i{width:6px;height:6px;border-radius:50%;background:#cac4d0}.tn-dots i:first-child{width:18px;border-radius:6px;background:var(--pri)}
+.tn-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tn-t{display:flex;flex-direction:column;gap:8px;text-align:left;border:0;border-radius:24px;padding:14px;background:var(--surf2);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.tn-t .ii{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--pri)}
+.tn-t b{font-size:.92rem;line-height:1.25;overflow-wrap:break-word;hyphens:auto}.tn-t span{font-size:.78rem;color:var(--mut)}
+.tn-t.ok{background:#c2efd8;color:#00391f}.tn-t.ok span{color:#0b4f2e}.tn-t.on{background:#e8def8;color:#21005d}.tn-t.on span{color:#4a3a73}
+/* Suave */
+.sv-hero{text-align:center;padding:10px 0 16px}
+.sv-dial{width:176px;height:176px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:10px 10px 22px #c4ccd9,-10px -10px 22px #fff;color:var(--pri);position:relative}
+.sv-dial>div{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 6px 6px 12px #c4ccd9,inset -6px -6px 12px #fff}
+.sv-dial .ring{position:absolute;inset:0}.sv-dial .ring text{display:none}.sv-dial b{display:block;font-size:2rem;color:var(--ink);line-height:1}.sv-dial small{font-size:.75rem;color:var(--mut)}
+.sv-hero h2{font-size:1.35rem}.sv-hero .mut{margin-top:2px}
+.sv-r{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:20px;padding:14px;margin-bottom:14px;background:var(--bg);box-shadow:var(--sh);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sv-r:active{box-shadow:inset 4px 4px 9px #c4ccd9,inset -4px -4px 9px #fff}
+.sv-r .ii{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--pri);box-shadow:inset 3px 3px 7px #c4ccd9,inset -3px -3px 7px #fff}
+.sv-r .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.sv-r .t span{color:var(--mut);font-size:.85rem}
+.sv-tr{height:8px;border-radius:8px;box-shadow:inset 2px 2px 4px #c4ccd9,inset -2px -2px 4px #fff;overflow:hidden;margin-top:4px}.sv-tr i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7c9bff,var(--pri))}
 </style>
 </head>
 <body>
@@ -616,7 +707,7 @@ function hoyTheme3(lay,c,T,pr){const hora=new Date().toTimeString().slice(0,5),w
    plan:`<div class="card"><h3>Secuencia de hoy</h3>${T.map((t,i)=>`<button class="seq" onclick="${t.act}"><span class="led ${i===0?'go':''}"></span><span class="t"><b>T-${T.length-i} · ${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div>`};
  if(lay==='week')return {hero:`<div class="hero" style="display:block"><h2>${saludoHoy()}</h2><div class="mut">${fechaHoy()} · nivel ${S.level} · ${pr}% dominado</div><div class="wk" aria-label="Días de estudio esta semana">${wk.map(x=>`<div class="${x.on?'on':''} ${x.hoy?'hoy':''}">${x.l}<i></i></div>`).join('')}</div></div>`,
    plan:`<div class="card">${T.map(t=>`<button class="hrow" onclick="${t.act}"><span class="hexi">${ic(t.ic)}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div>`};
- return null}
+ return hoyTheme4(lay,c,T,pr)}
 function unitList2(us,L,lay){
  if(lay==='stages')return `<div class="stg">${us.map((u,i)=>{const p=unitPct(u);return `<button class="stgb ${p>=70?'done':''}" onclick="teach('${u.id}')"><span class="n">FASE ${ORD.indexOf(L)+1}-${i+1}</span><b>${esc(u.t)}</b><span class="st">${p>=70?'SUPERADA':p?p+'%':'NUEVA'}</span></button>`}).join('')}</div>`;
  if(lay==='index')return `<div class="gzi"><div class="gzih">Índice de lecciones · ${L}</div>${us.map(u=>{const p=unitPct(u);return `<button class="gzr" onclick="teach('${u.id}')"><span class="n">${esc(u.t)}</span><span class="dl"></span><span class="pg ${p>=70?'ok':''}">${p>=70?'Dominada':p?p+'%':'Nueva'}</span></button>`}).join('')}</div>`;
@@ -624,6 +715,24 @@ function unitList2(us,L,lay){
  if(lay==='agenda')return us.map((u,i)=>{const p=unitPct(u);return `<button class="agr" onclick="teach('${u.id}')"><span class="agn">${String(i+1).padStart(2,'0')}</span><span class="t"><b>${esc(u.t)}</b><span>${p>=70?'Dominada':p?p+'% hecho':u.q.length+' ejercicios'}</span></span><span class="agk">${p>=70?'✓':''}</span></button>`}).join('');
  if(lay==='modules')return us.map((u,i)=>{const p=unitPct(u);return `<button class="mod" onclick="teach('${u.id}')"><span class="code">MOD ${String(i+1).padStart(2,'0')}</span><span class="t"><b>${esc(u.t)}</b><span>${u.q.length} ejercicios${p?' · '+p+'%':''}</span></span><span class="stt ${p>=70?'ok':p?'on':''}">${p>=70?'ACOPLADO':p?'EN CURSO':'EN ESPERA'}</span></button>`}).join('');
  if(lay==='hex')return `<div class="hx">${us.map(u=>{const p=unitPct(u);return `<button class="hxb" onclick="teach('${u.id}')"><div>${ring(p,44,5)}</div><b>${esc(u.t)}</b><span>${p>=70?'Dominada':u.q.length+' ejercicios'}</span></button>`}).join('')}</div>`;
+ return unitList3(us,L,lay)}
+/* Interfaces modernas: Nítido, Medianoche, Tonal y Suave */
+function hoyTheme4(lay,c,T,pr){const prL=mastery(S.level),wk=semanaEstudio().filter(x=>x.on).length,fe=fechaHoy();
+ if(lay==='focus'){const f=T.find(t=>t.l)||T[0],rest=T.filter(t=>t!==f);
+  return {hero:`<div class="hero" style="display:block"><div class="nt-d">${fe}</div><h1 class="nt-h">${saludoHoy()}</h1><p class="nt-s">${c.d.length?c.d.length+(c.d.length===1?' repaso':' repasos')+' y una lección para hoy':'Hoy toca una lección corta'} · nivel ${S.level}</p><div class="nt-line" role="img" aria-label="${prL}% de ${S.level} dominado"><i style="width:${prL}%"></i></div><div class="mut sm">${prL}% de ${S.level} dominado</div></div>`,
+   plan:`<button class="nt-go" onclick="${f.act}"><small>Siguiente</small><b>${esc(f.t)}</b><span>${esc(f.s)}</span><br><em>Empezar →</em></button><div class="card">${rest.map((t,i)=>`<button class="nt-r" onclick="${t.act}"><span class="n">${String(i+2).padStart(2,'0')}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div>`}}
+ if(lay==='dash')return {hero:`<div class="hero" style="display:block"><div class="mn-h"><h2>${saludoHoy()}</h2><span class="mut sm">${fe}</span></div><div class="mn-k"><div><b>${prL}%</b><span>${S.level} dominado</span></div><div><b>${c.d.length}</b><span>Repasos hoy</span></div><div><b>${wk}/7</b><span>Esta semana</span></div></div></div>`,
+  plan:`<div class="card" style="padding:8px">${T.map((t,i)=>`<button class="mn-r" onclick="${t.act}"><span class="i0">${ic(t.ic)}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span><kbd>${i+1}</kbd></button>`).join('')}</div>`};
+ if(lay==='carousel')return {hero:`<div class="tn-top"><div>${ring(prL,72,8)}</div><div><h2>${saludoHoy()}</h2><div class="mut">${fe} · nivel ${S.level}</div></div></div>`,
+  plan:`<div class="tn-sw" aria-label="Tareas de hoy">${T.map((t,i)=>`<button class="tn-cd tn-c${i%4}" onclick="${t.act}"><span class="ii">${ic(t.ic)}</span><b>${esc(t.t)}</b><span>${esc(t.s)}</span></button>`).join('')}</div>`};
+ if(lay==='dial')return {hero:`<div class="sv-hero"><div class="sv-dial">${ring(prL,176,10)}<div><span><b>${prL}%</b><small>${S.level} dominado</small></span></div></div><h2>${saludoHoy()}</h2><div class="mut">${fe}</div></div>`,
+  plan:T.map(t=>`<button class="sv-r" onclick="${t.act}"><span class="ii">${ic(t.ic)}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')};
+ return null}
+function unitList3(us,L,lay){
+ if(lay==='clean')return us.map((u,i)=>{const p=unitPct(u);return `<button class="nt-r" onclick="teach('${u.id}')"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t"><b>${esc(u.t)}</b><span>${u.q.length} ejercicios</span></span><span class="pb"><i style="width:${p}%"></i></span><span class="p">${p}%</span></button>`}).join('');
+ if(lay==='gridx')return `<div class="mn-g">${us.map((u,i)=>{const p=unitPct(u);return `<button class="mn-c ${p>=70?'ok':''}" onclick="teach('${u.id}')"><span class="n">${L}.${String(i+1).padStart(2,'0')}</span><b>${esc(u.t)}</b><span class="pb"><i style="width:${p}%"></i></span><span class="p">${p>=70?'Dominada':p?p+'%':u.q.length+' ejercicios'}</span></button>`}).join('')}</div>`;
+ if(lay==='tonal')return `<div class="tn-g">${us.map(u=>{const p=unitPct(u);return `<button class="tn-t ${p>=70?'ok':p?'on':''}" onclick="teach('${u.id}')"><span class="ii">${ic(unitIcon(u))}</span><b>${esc(u.t)}</b><span>${p>=70?'Dominada':p?p+'% hecho':u.q.length+' ejercicios'}</span></button>`}).join('')}</div>`;
+ if(lay==='soft')return us.map(u=>{const p=unitPct(u);return `<button class="sv-r" onclick="teach('${u.id}')"><span class="ii">${ic(unitIcon(u))}</span><span class="t"><b>${esc(u.t)}</b><span>${p>=70?'Dominada':p?p+'% hecho':u.q.length+' ejercicios'}</span><span class="sv-tr"><i style="width:${p}%"></i></span></span></button>`}).join('');
  return null}
 function unitList(us,L){const k=S.set.skin,lay=(SKINCFG[k]||{}).learn||'';
  {const x=unitList2(us,L,lay);if(x)return x}
@@ -998,8 +1107,8 @@ function vStats(){
  <li><b>Mucho inglés comprensible.</b> Fuera de la app, lee y escucha cosas que entiendas casi del todo (series con subtítulos en inglés, libros graduados).</li></ul></details>
  <div class="card"><h3>Últimas sesiones</h3>${S.hist.length?`<table class="t">${S.hist.slice(-8).reverse().map(h=>`<tr><td class="mut">${h.d}</td><td>${esc(h.t)}</td><td style="text-align:right">${h.pct}%</td></tr>`).join('')}</table>`:'<p class="mut">Sin sesiones todavía.</p>'}</div>`)}
 /* ================= AJUSTES ================= */
-const SKINS={"clasico": ["Clásico", "#2f6fed", "#f3f5fb", "Claro u oscuro con color a elegir"], "aula": ["Aula", "#f4cf4d", "#1d3a2e", "Pizarra con cuadrícula y bordes de tiza"], "cuaderno": ["Cuaderno", "#2b4fb8", "#fbf7ec", "Hojas de cuaderno con renglones y margen"], "londres": ["Londres", "#c8102e", "#e9edf3", "Menú como línea de metro y ruta de estaciones"], "aeropuerto": ["Aeropuerto", "#ffb300", "#0a0e14", "Panel de salidas, tarjetas de embarque y menú inferior"], "terminal": ["Terminal", "#39ff7a", "#030804", "Consola verde con ventanas y menú inferior"], "postal": ["Postal", "#b3261e", "#f2e8d0", "Postales con sello y menú inferior"], "biblioteca": ["Biblioteca", "#e0b04c", "#24160f", "Madera, lomos de libro y letra con serifa"], "montana": ["Montaña", "#ffb86b", "#1b2a49", "Cumbres al atardecer, cristal y menú inferior"], "tokio": ["Tokio de noche", "#3cf0ff", "#05061a", "Neón y lluvia, línea del tiempo y menú inferior"], "aurora": ["Aurora boreal", "#3dffb0", "#050b1a", "Cielo con auroras, cristal y anillo de progreso"], "liquido": ["Cristal líquido", "#6c4cf6", "#f3e8ff", "Burbujas de color, cristal y bloques; menú tipo dock"], "arcade": ["Arcade", "#3dff8a", "#120b2e", "Píxeles y neón: marcador de puntos y selección de fases"], "gaceta": ["Gaceta", "#8b1a1a", "#f7f3ea", "Periódico: portada con titulares e índice de lecciones"], "comic": ["Cómic", "#e8263b", "#ffe27a", "Viñetas con bocadillos, trama de puntos y bordes gruesos"], "piel": ["Agenda de piel", "#a8231b", "#fbf6ea", "Agenda de cuero: página del día por horas y cinta marcapáginas"], "espacial": ["Estación espacial", "#2be0ff", "#070a1c", "Control de misión con telemetría y módulos"], "holograma": ["Holograma", "#5cf2e6", "#050a14", "Cristal iridiscente, semana de estudio y menú en píldora"]};
-const SKINCFG={clasico:{},aula:{nav:'bottom',card:'tiza',hoy:'chalk',title:'Aula 3'},cuaderno:{nav:'bottom',card:'renglon',hoy:'notebook',title:'Mi cuaderno'},londres:{nav:'bottom',card:'top',hoy:'route',learn:'route',title:'Ascenso Underground'},aeropuerto:{nav:'bottom',card:'ticket',hoy:'board',learn:'board',title:'ASCENSO · TERMINAL 1'},terminal:{nav:'bottom',card:'window',hoy:'console',learn:'console',title:'ascenso@aula:~$'},postal:{nav:'bottom',card:'postcard',hoy:'postcards',title:'Correos Ascenso'},biblioteca:{nav:'bottom',card:'spine',hoy:'shelf',learn:'shelf',title:'Biblioteca Ascenso'},montana:{nav:'bottom',card:'glass',hoy:'summit',learn:'route',title:'Ascenso · Cumbre'},tokio:{nav:'bottom',card:'neonedge',hoy:'timeline',learn:'timeline',title:'ASCENSO · 東京'},aurora:{nav:'bottom',card:'glass',hoy:'ring',title:'Aurora'},liquido:{nav:'dock',card:'glass',hoy:'bento',title:'Ascenso'},arcade:{nav:'bottom',card:'pixel',hoy:'arcade',learn:'stages',title:'ASCENSO ARCADE'},gaceta:{nav:'bottom',card:'rule',hoy:'paper',learn:'index',title:'The Ascenso Gazette'},comic:{nav:'bottom',card:'vineta',hoy:'comic',learn:'panels',title:'¡ASCENSO!'},piel:{nav:'bottom',card:'hoja',hoy:'diary',learn:'agenda',title:'Mi agenda de inglés'},espacial:{nav:'bottom',card:'panel',hoy:'mission',learn:'modules',title:'ESTACIÓN ASCENSO'},holograma:{nav:'pill',card:'holo',hoy:'week',learn:'hex',title:'Ascenso'}};
+const SKINS={"clasico": ["Clásico", "#2f6fed", "#f3f5fb", "Claro u oscuro con color a elegir"], "aula": ["Aula", "#f4cf4d", "#1d3a2e", "Pizarra con cuadrícula y bordes de tiza"], "cuaderno": ["Cuaderno", "#2b4fb8", "#fbf7ec", "Hojas de cuaderno con renglones y margen"], "londres": ["Londres", "#c8102e", "#e9edf3", "Menú como línea de metro y ruta de estaciones"], "aeropuerto": ["Aeropuerto", "#ffb300", "#0a0e14", "Panel de salidas, tarjetas de embarque y menú inferior"], "terminal": ["Terminal", "#39ff7a", "#030804", "Consola verde con ventanas y menú inferior"], "postal": ["Postal", "#b3261e", "#f2e8d0", "Postales con sello y menú inferior"], "biblioteca": ["Biblioteca", "#e0b04c", "#24160f", "Madera, lomos de libro y letra con serifa"], "montana": ["Montaña", "#ffb86b", "#1b2a49", "Cumbres al atardecer, cristal y menú inferior"], "tokio": ["Tokio de noche", "#3cf0ff", "#05061a", "Neón y lluvia, línea del tiempo y menú inferior"], "aurora": ["Aurora boreal", "#3dffb0", "#050b1a", "Cielo con auroras, cristal y anillo de progreso"], "liquido": ["Cristal líquido", "#6c4cf6", "#f3e8ff", "Burbujas de color, cristal y bloques; menú tipo dock"], "arcade": ["Arcade", "#3dff8a", "#120b2e", "Píxeles y neón: marcador de puntos y selección de fases"], "gaceta": ["Gaceta", "#8b1a1a", "#f7f3ea", "Periódico: portada con titulares e índice de lecciones"], "comic": ["Cómic", "#e8263b", "#ffe27a", "Viñetas con bocadillos, trama de puntos y bordes gruesos"], "piel": ["Agenda de piel", "#a8231b", "#fbf6ea", "Agenda de cuero: página del día por horas y cinta marcapáginas"], "espacial": ["Estación espacial", "#2be0ff", "#070a1c", "Control de misión con telemetría y módulos"], "holograma": ["Holograma", "#5cf2e6", "#050a14", "Cristal iridiscente, semana de estudio y menú en píldora"], "nitido": ["Nítido", "#0b0b0f", "#fafafa", "Minimalista y claro: una tarea destacada y listas limpias"], "medianoche": ["Medianoche", "#8b97ff", "#0a0b0f", "Oscuro moderno: panel con cifras y accesos rápidos"], "tonal": ["Tonal", "#6750a4", "#f8f2fb", "Colores suaves, esquinas redondas y tarjetas deslizables"], "suave": ["Suave", "#3f6cf0", "#e7ecf3", "Relieve suave con un gran dial de progreso"]};
+const SKINCFG={clasico:{},aula:{nav:'bottom',card:'tiza',hoy:'chalk',title:'Aula 3'},cuaderno:{nav:'bottom',card:'renglon',hoy:'notebook',title:'Mi cuaderno'},londres:{nav:'bottom',card:'top',hoy:'route',learn:'route',title:'Ascenso Underground'},aeropuerto:{nav:'bottom',card:'ticket',hoy:'board',learn:'board',title:'ASCENSO · TERMINAL 1'},terminal:{nav:'bottom',card:'window',hoy:'console',learn:'console',title:'ascenso@aula:~$'},postal:{nav:'bottom',card:'postcard',hoy:'postcards',title:'Correos Ascenso'},biblioteca:{nav:'bottom',card:'spine',hoy:'shelf',learn:'shelf',title:'Biblioteca Ascenso'},montana:{nav:'bottom',card:'glass',hoy:'summit',learn:'route',title:'Ascenso · Cumbre'},tokio:{nav:'bottom',card:'neonedge',hoy:'timeline',learn:'timeline',title:'ASCENSO · 東京'},aurora:{nav:'bottom',card:'glass',hoy:'ring',title:'Aurora'},liquido:{nav:'dock',card:'glass',hoy:'bento',title:'Ascenso'},arcade:{nav:'bottom',card:'pixel',hoy:'arcade',learn:'stages',title:'ASCENSO ARCADE'},gaceta:{nav:'bottom',card:'rule',hoy:'paper',learn:'index',title:'The Ascenso Gazette'},comic:{nav:'bottom',card:'vineta',hoy:'comic',learn:'panels',title:'¡ASCENSO!'},piel:{nav:'bottom',card:'hoja',hoy:'diary',learn:'agenda',title:'Mi agenda de inglés'},espacial:{nav:'bottom',card:'panel',hoy:'mission',learn:'modules',title:'ESTACIÓN ASCENSO'},holograma:{nav:'pill',card:'holo',hoy:'week',learn:'hex',title:'Ascenso'},nitido:{nav:'bottom',card:'flat',hoy:'focus',learn:'clean',title:'Ascenso'},medianoche:{nav:'bottom',card:'edge',hoy:'dash',learn:'gridx',title:'Ascenso'},tonal:{nav:'bottom',card:'tonal',hoy:'carousel',learn:'tonal',title:'Ascenso'},suave:{nav:'pill',card:'soft',hoy:'dial',learn:'soft',title:'Ascenso'}};
 const ACC={ocean:'#2f6fed',forest:'#1f9d6b',sunset:'#e0662a',violet:'#7c4dff'};
 function setS(k,v){S.set[k]=v;save();applySet();renderNav();vSettings()}
 function vSettings(){
