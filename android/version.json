@@ -1,13 +1,10 @@
 {
- "versionCode": 24,
- "versionName": "2.4.1",
+ "versionCode": 25,
+ "versionName": "2.5.0",
  "apk": "Ascenso.apk",
- "size": 45401764,
- "sha256": "320aabcb9216099809a90442d130a8381d41bf635de72ef640ed31afcc16929e",
+ "size": 45408045,
+ "sha256": "d1031807feefaa8ed08d2e51720cd8c85f9f42f82e24aa05d0f52e12e62bf30b",
  "notes": [
-  "Repetir una lección terminada ya funciona de principio a fin",
-  "las partes bien hechas ya no salen como «Necesita repaso»",
-  "el diagnóstico usa preguntas distintas del examen final",
-  "Progreso ya no repite filas"
+  "Seis temas nuevos con interfaz propia: Arcade, Gaceta, Cómic, Agenda de piel, Estación espacial y Holograma"
  ]
 }

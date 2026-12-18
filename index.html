@@ -311,6 +311,139 @@ label.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:poin
 .sheet input{padding:8px 8px;border-radius:10px;font-size:.95rem;text-align:center;min-width:0}
 .timer{font-variant-numeric:tabular-nums;font-size:1.4rem;font-weight:700}
 body:has(> .actionbar){padding-bottom:140px}
+/* ===== Arcade, Gaceta, Cómic, Agenda de piel, Estación espacial y Holograma ===== */
+:root[data-skin="arcade"]{--bg:#120b2e;--surf:#1d1347;--surf2:#2a1d63;--ink:#eeeaff;--mut:#bdb6ec;--line:#6c5fc7;--sh:4px 4px 0 #000;--pri:#3dff8a;--pri-ink:#0b0620;--ok:#3dff8a;--bad:#ff6b95;--b1:#3dff8a;--b2:#4cc9ff;--c1:#c79bff;--c2:#ffd23d;--r:0;--rb:0;--rb2:0;--rh:0;--bw:3px;--ff:"Lucida Console",Consolas,"Courier New",monospace;--fh:var(--ff);color-scheme:dark}
+:root[data-skin="gaceta"]{--bg:#f7f3ea;--surf:#fbf8f1;--surf2:#efe8d8;--ink:#1a1712;--mut:#574f43;--line:#cbbfa8;--sh:none;--pri:#8b1a1a;--pri-ink:#fff;--ok:#2f6b3a;--bad:#8b1a1a;--b1:#2f6b3a;--b2:#1f4f8a;--c1:#6b2f8a;--c2:#a0521a;--r:0;--rb:0;--rb2:0;--rh:0;--ff:Georgia,"Times New Roman",serif;--fh:"Times New Roman",Georgia,serif;color-scheme:light}
+:root[data-skin="comic"]{--bg:#ffe27a;--surf:#ffffff;--surf2:#fff4c2;--ink:#121212;--mut:#3a3a3a;--line:#121212;--sh:5px 5px 0 #121212;--pri:#e8263b;--pri-ink:#fff;--ok:#16803a;--bad:#d81b30;--b1:#16803a;--b2:#1e6fd0;--c1:#7b3fd0;--c2:#c75a00;--r:0;--rb:0;--rb2:0;--rh:0;--bw:3px;--ff:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;--fh:Impact,"Arial Black","Haettenschweiler",sans-serif;color-scheme:light}
+:root[data-skin="piel"]{--bg:#fbf6ea;--surf:#fffdf7;--surf2:#f3ebd9;--ink:#2e2418;--mut:#67563f;--line:#e2d3b5;--sh:0 1px 0 #e2d3b5,0 3px 0 #fffdf7,0 4px 0 #e2d3b5;--pri:#a8231b;--pri-ink:#fff;--ok:#3c7a3a;--bad:#a8231b;--b1:#3c7a3a;--b2:#2f5a8a;--c1:#7a3f8a;--c2:#a0561a;--r:3px;--rb:4px;--rb2:4px;--rh:4px;--ff:Georgia,"Book Antiqua",serif;--fh:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color-scheme:light}
+:root[data-skin="espacial"]{--bg:#070a1c;--surf:#0c1230;--surf2:#13204a;--ink:#e6fbff;--mut:#93b8cc;--line:rgba(43,224,255,.38);--sh:none;--pri:#2be0ff;--pri-ink:#03141c;--ok:#5dffb0;--bad:#ff6b8a;--b1:#5dffb0;--b2:#2be0ff;--c1:#c3a4ff;--c2:#ffc06b;--r:2px;--rb:2px;--rb2:2px;--rh:2px;--ff:Bahnschrift,"Segoe UI",sans-serif;--fh:Bahnschrift,"Segoe UI",sans-serif;color-scheme:dark}
+:root[data-skin="holograma"]{--bg:#050a14;--surf:#101936;--surf2:#19244d;--ink:#e8f6ff;--mut:#a9bde2;--line:rgba(92,242,230,.4);--sh:0 0 22px rgba(92,242,230,.12);--pri:#5cf2e6;--pri-ink:#04201f;--ok:#5cf2e6;--bad:#ff7ab8;--b1:#5cf2e6;--b2:#7ab4ff;--c1:#d59bff;--c2:#ffc27a;--r:16px;--rb:12px;--rb2:14px;--rh:20px;--ff:"Segoe UI Variable","Segoe UI",sans-serif;color-scheme:dark}
+/* fondos */
+:root[data-skin="arcade"] body{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px),linear-gradient(#120b2e,#24145a) fixed}
+:root[data-skin="gaceta"] body{background-image:radial-gradient(rgba(60,40,10,.05) 1px,transparent 1px);background-size:5px 5px}
+:root[data-skin="comic"] body{background:radial-gradient(rgba(232,38,59,.2) 2px,transparent 2.6px) 0 0/13px 13px,#ffe27a}
+:root[data-skin="piel"] body{background:repeating-linear-gradient(transparent 0,transparent 31px,rgba(150,120,70,.12) 31px,rgba(150,120,70,.12) 32px),#fbf6ea;border-left:14px solid #5a3a24;box-shadow:inset 3px 0 0 #7a5236}
+:root[data-skin="piel"] body::before{content:"";position:fixed;left:4px;top:0;bottom:0;border-left:2px dashed rgba(240,220,180,.6);pointer-events:none;z-index:30}
+:root[data-skin="espacial"] body{background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 88% 46%,#bfefff,transparent),radial-gradient(1px 1px at 30% 62%,#fff,transparent),radial-gradient(1px 1px at 52% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 80%,#bfefff,transparent),radial-gradient(1px 1px at 64% 34%,#fff,transparent),radial-gradient(ellipse at 100% 0,rgba(43,224,255,.18),transparent 45%),linear-gradient(#070a1c,#0c1230) fixed}
+:root[data-skin="holograma"] body{background:radial-gradient(circle at 88% 0,rgba(255,92,220,.32),transparent 42%),radial-gradient(circle at 0 32%,rgba(92,242,230,.26),transparent 40%),radial-gradient(circle at 70% 100%,rgba(122,140,255,.3),transparent 45%),linear-gradient(rgba(92,242,230,.06) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(#050a14,#0d1330) fixed}
+:root[data-skin="espacial"] .nav,:root[data-skin="holograma"] .nav,:root[data-skin="arcade"] .nav{position:fixed}
+/* letras y títulos */
+:root[data-skin="arcade"] h1,:root[data-skin="arcade"] h2,:root[data-skin="arcade"] h3,:root[data-skin="espacial"] h2,:root[data-skin="espacial"] h3,:root[data-skin="comic"] h2,:root[data-skin="comic"] h3{text-transform:uppercase;letter-spacing:.06em}
+:root[data-skin="comic"] h2,:root[data-skin="comic"] h3{font-weight:400;letter-spacing:.04em}
+:root[data-skin="gaceta"] h2,:root[data-skin="gaceta"] h3{font-weight:900;letter-spacing:-.01em}
+:root[data-skin="piel"] h2,:root[data-skin="piel"] h3{font-style:italic;color:#4a3420}
+:root[data-skin="espacial"] h2,:root[data-skin="espacial"] h3{font-weight:600;letter-spacing:.12em}
+/* barra superior */
+:root[data-skin="piel"] .top{background:#5a3a24;color:#f6e9cf;margin:-16px -16px 14px -16px;padding:12px 16px;border-bottom:2px dashed rgba(240,220,180,.55)}
+:root[data-skin="gaceta"] .top{border-bottom:3px double var(--ink);padding-bottom:8px}
+:root[data-skin="gaceta"] .top b{font-family:"Old English Text MT","Times New Roman",serif;font-size:1.3rem}
+/* tarjetas */
+:root[data-card="pixel"] .card,:root[data-card="pixel"] .gt{border:3px solid #eeeaff;box-shadow:5px 5px 0 #ff3d9a;border-radius:0}
+:root[data-skin="arcade"] .btn,:root[data-skin="arcade"] .icon,:root[data-skin="arcade"] .opt{border-radius:0;box-shadow:3px 3px 0 #000}
+:root[data-skin="arcade"] .btn,:root[data-skin="arcade"] .nav button{text-transform:uppercase;letter-spacing:.04em}
+:root[data-skin="arcade"] .seg,:root[data-skin="arcade"] .seg button,:root[data-skin="arcade"] .chip,:root[data-skin="arcade"] .lv,:root[data-skin="arcade"] .bar,:root[data-skin="arcade"] .bar>i{border-radius:0}
+:root[data-skin="arcade"] .lv{color:#0b0620}
+:root[data-card="rule"] .card,:root[data-card="rule"] .gt{background:transparent;border:0;border-top:3px double var(--ink);border-radius:0;box-shadow:none;padding:14px 2px}
+:root[data-skin="gaceta"] .btn,:root[data-skin="gaceta"] .icon,:root[data-skin="gaceta"] .opt{border-radius:0;border-color:var(--ink)}
+:root[data-skin="gaceta"] .btn{text-transform:uppercase;letter-spacing:.08em;font-size:.82rem}
+:root[data-skin="gaceta"] .seg{border-radius:0;background:transparent;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}:root[data-skin="gaceta"] .seg button{border-radius:0}:root[data-skin="gaceta"] .seg button.on{background:var(--ink);color:var(--bg);box-shadow:none}
+:root[data-card="vineta"] .card,:root[data-card="vineta"] .gt{border:3px solid #121212;box-shadow:5px 5px 0 #121212;border-radius:0}
+:root[data-skin="comic"] .btn,:root[data-skin="comic"] .icon,:root[data-skin="comic"] .opt{border:3px solid #121212;border-radius:0;box-shadow:3px 3px 0 #121212}
+:root[data-skin="comic"] .btn{text-transform:uppercase;font-weight:800}
+:root[data-skin="comic"] .seg{border:3px solid #121212;border-radius:0;background:#fff}:root[data-skin="comic"] .seg button{border-radius:0}:root[data-skin="comic"] .seg button.on{background:#1e6fd0;color:#fff}
+:root[data-card="hoja"] .card,:root[data-card="hoja"] .gt{background:#fffdf7;border:1px solid #e2d3b5;border-radius:3px 10px 10px 3px;border-left:4px solid #c9a878}
+:root[data-skin="piel"] .hero{background:linear-gradient(135deg,#6b4429,#4a2e1c);color:#f6e9cf;border:2px dashed rgba(240,220,180,.5);outline:6px solid #5a3a24}
+:root[data-card="panel"] .card,:root[data-card="panel"] .gt{background:linear-gradient(180deg,rgba(43,224,255,.08),rgba(43,224,255,.02));border:1px solid rgba(43,224,255,.38);border-radius:0;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+:root[data-skin="espacial"] .btn,:root[data-skin="espacial"] .icon,:root[data-skin="espacial"] .opt{border-radius:0}
+:root[data-skin="espacial"] .btn{text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+:root[data-skin="espacial"] .hero{background:rgba(7,10,28,.85);color:var(--ink);border:1px solid var(--pri);border-radius:0;box-shadow:0 0 22px rgba(43,224,255,.2)}
+:root[data-skin="espacial"] .opt,:root[data-skin="holograma"] .opt{background:rgba(255,255,255,.05)}
+:root[data-card="holo"] .card,:root[data-card="holo"] .gt{background:linear-gradient(135deg,rgba(155,184,255,.14),rgba(92,242,230,.05) 60%,rgba(255,92,220,.08));border:1px solid rgba(92,242,230,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+:root[data-skin="holograma"] .hero{background:linear-gradient(135deg,rgba(20,28,70,.92),rgba(46,22,74,.92));color:#e8f6ff;border:1px solid rgba(92,242,230,.55);box-shadow:0 0 30px rgba(92,242,230,.2),inset 0 0 30px rgba(255,92,220,.12)}
+:root[data-skin="arcade"] .hero{background:#000;color:var(--pri);border:3px solid var(--pri);box-shadow:5px 5px 0 #ff3d9a}
+:root[data-skin="gaceta"] .hero{background:transparent;color:var(--ink);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);border-radius:0;box-shadow:none}
+:root[data-skin="comic"] .hero{background:#1e6fd0;color:#fff;border:3px solid #121212;box-shadow:5px 5px 0 #121212}
+/* menús (todos abajo) */
+:root[data-skin="arcade"] .nav{background:#120b2e;border-top:3px solid #ff3d9a;backdrop-filter:none}
+:root[data-skin="arcade"] .nav button.on{color:var(--pri);background:rgba(61,255,138,.12);border-radius:0}:root[data-skin="arcade"] .nav button.on::before{border-radius:0;height:4px}
+:root[data-skin="gaceta"] .nav{background:var(--bg);border-top:3px double var(--ink);backdrop-filter:none}
+:root[data-skin="gaceta"] .nav button{text-transform:uppercase;letter-spacing:.02em;font-size:.6rem;color:var(--mut)}:root[data-skin="gaceta"] .nav button.on{color:var(--ink)}:root[data-skin="gaceta"] .nav button.on::before{background:var(--pri);border-radius:0}
+:root[data-skin="comic"] .nav{background:#fff;border-top:3px solid #121212;backdrop-filter:none}
+:root[data-skin="comic"] .nav button{font-weight:800;text-transform:uppercase;color:#3a3a3a}:root[data-skin="comic"] .nav button.on{color:#fff;background:var(--pri);border:2px solid #121212;border-radius:0}:root[data-skin="comic"] .nav button.on::before{display:none}
+:root[data-skin="piel"] .nav{background:#5a3a24;border-top:2px dashed rgba(240,220,180,.6);backdrop-filter:none;left:14px}
+:root[data-skin="piel"] .nav button{color:#e2cfa8}:root[data-skin="piel"] .nav button.on{color:#fff}:root[data-skin="piel"] .nav button.on::before{background:#e0b04c}
+:root[data-skin="piel"] .actionbar{left:14px}
+:root[data-skin="espacial"] .nav{background:rgba(7,10,28,.94);border-top:1px solid var(--pri);box-shadow:0 -6px 20px rgba(43,224,255,.12)}
+:root[data-skin="espacial"] .nav button{text-transform:uppercase;letter-spacing:.08em;font-size:.6rem}:root[data-skin="espacial"] .nav button.on{text-shadow:0 0 8px var(--pri)}:root[data-skin="espacial"] .nav button.on svg{filter:drop-shadow(0 0 5px var(--pri))}
+:root[data-skin="holograma"] .nav{background:rgba(10,18,40,.88);border:1px solid rgba(92,242,230,.45);box-shadow:0 8px 30px rgba(92,242,230,.2)}
+:root[data-skin="holograma"] .nav button.on{background:linear-gradient(135deg,rgba(92,242,230,.22),rgba(255,92,220,.18))}
+/* Hoy y Aprender: Arcade */
+.arc{background:#000;border:3px solid var(--pri);box-shadow:5px 5px 0 #ff3d9a;padding:14px;margin-bottom:16px;color:var(--pri);text-transform:uppercase}
+.arch{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.12em;color:#ff3d9a}.arch.big{font-size:1.5rem;color:#fff;letter-spacing:.06em;margin-bottom:10px}
+.hp{height:18px;border:3px solid #eeeaff;margin:8px 0 6px;background:#1d1347}.hp i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--pri) 0,var(--pri) 10px,#1d1347 10px,#1d1347 12px)}
+.arcb{display:grid;grid-template-columns:22px 1fr;gap:2px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:2px dashed #6c5fc7;padding:12px 0;font:inherit;color:var(--ink);cursor:pointer}
+.arcb .pfx{grid-row:span 2;color:#ff3d9a}.arcb b{text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}.arcb span:last-child{color:var(--mut);font-size:.82rem}
+.arcb:hover b,.arcb:focus b{color:var(--pri)}
+.press{margin-top:12px;text-align:center;color:var(--pri);letter-spacing:.2em;font-size:.85rem}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stgb{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;background:#1d1347;border:3px solid #eeeaff;box-shadow:4px 4px 0 #000;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.stgb .n{color:#ff3d9a;font-size:.75rem;letter-spacing:.1em}.stgb b{font-size:.84rem;overflow-wrap:break-word;hyphens:auto}.stgb .st{font-size:.72rem;color:var(--mut)}.stgb.done{border-color:var(--pri)}.stgb.done .st{color:var(--pri)}
+/* Gaceta */
+.gz{text-align:center;border-top:4px solid var(--ink);border-bottom:3px double var(--ink);padding:10px 0 6px;margin-bottom:14px}
+.gzm{font-family:"Old English Text MT","Times New Roman",serif;font-size:2rem;line-height:1.1;font-weight:700}
+.gzd{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;border-top:1px solid var(--ink);margin-top:8px;padding-top:5px;color:var(--mut)}
+.gza{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.gzlead{border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:12px}
+.gzlead .kick{font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:var(--pri);font-weight:700}
+.gzlead h2{font-size:1.7rem;line-height:1.15;margin:4px 0 6px}.gzlead p{margin:0;font-style:italic;color:var(--mut)}
+.gzcols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.gzcols .gza{padding:8px 0;border-bottom:1px solid var(--line)}.gzcols .gza:nth-child(odd){border-right:1px solid var(--line);padding-right:12px}
+.gzcols h4{margin:0 0 3px;font-size:1rem;font-family:var(--fh)}.gzcols p{margin:0;font-size:.84rem;color:var(--mut)}
+.gzi .gzih{font-size:.75rem;text-transform:uppercase;letter-spacing:.14em;border-bottom:1px solid var(--ink);padding-bottom:4px;margin-bottom:4px}
+.gzr{display:flex;align-items:baseline;gap:6px;width:100%;background:none;border:0;padding:9px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.gzr .n{font-weight:700;flex:0 1 auto;min-width:0}.gzr .dl{flex:1;border-bottom:2px dotted var(--mut);min-width:16px;transform:translateY(-4px)}.gzr .pg{font-size:.82rem;color:var(--mut);flex:none}.gzr .pg.ok{color:var(--ok);font-weight:700}
+/* Cómic */
+.cmx{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.cp{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px 12px 12px;background:#fff;border:3px solid #121212;box-shadow:5px 5px 0 #121212;font:inherit;color:#121212;cursor:pointer;min-width:0}
+.cp.w{grid-column:1/-1}.cp.blue{background:#1e6fd0;color:#fff}.cp.red{background:#e8263b;color:#fff}
+.cp .cap{position:absolute;top:-3px;left:-3px;background:#ffe27a;border:3px solid #121212;padding:0 8px;font-family:var(--fh);font-size:.85rem}
+.cp b{font-family:var(--fh);font-weight:400;font-size:1.2rem;text-transform:uppercase;letter-spacing:.03em;margin-top:10px;overflow-wrap:anywhere}.cp span{font-size:.85rem}
+.bub{position:relative;background:#fff;color:#121212;border:3px solid #121212;border-radius:22px;padding:10px 14px;font-weight:700;margin:8px 0 14px}
+.bub::after{content:"";position:absolute;left:28px;bottom:-16px;border:8px solid transparent;border-top:12px solid #121212}
+.cp .pow{font-size:2.6rem}.cp .cap{font-size:.95rem;letter-spacing:.04em;color:#121212}.cp .boom{font-size:.8rem}
+.pow{display:inline-block;font-family:var(--fh);font-size:2.6rem;line-height:1;color:#ffe27a;-webkit-text-stroke:2px #121212;transform:rotate(-6deg)}
+.boom{position:absolute;right:8px;top:8px;background:#ffe27a;color:#121212;border:2px solid #121212;font-family:var(--fh);font-size:.75rem;padding:1px 6px;transform:rotate(8deg)}
+/* Agenda de piel */
+.dia{position:relative;display:flex;align-items:center;gap:16px;background:#fffdf7;border:1px solid #e2d3b5;border-left:4px solid #c9a878;box-shadow:var(--sh);padding:16px 16px 16px 18px;margin-bottom:16px}
+.dian{font-family:var(--fh);font-size:3.4rem;line-height:1;color:var(--pri);font-weight:700}
+.diaw{font-family:var(--fh);font-size:1.4rem;font-style:italic;text-transform:capitalize}
+.cinta{position:absolute;right:22px;top:-6px;width:16px;height:70px;background:var(--pri);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.dih{display:flex;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #e2d3b5;padding:11px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.dih .h{font-family:var(--fh);color:var(--pri);font-weight:700;width:48px;flex:none}.dih .tx{flex:1;min-width:0;display:flex;flex-direction:column}.dih .tx span{color:var(--mut);font-size:.86rem;font-style:italic}
+.agr{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid #e2d3b5;padding:10px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.agr .agn{font-family:var(--fh);font-style:italic;color:var(--pri);font-size:1.2rem;width:30px;flex:none}.agr .t{flex:1;min-width:0;display:flex;flex-direction:column}.agr .t span{color:var(--mut);font-size:.85rem;font-style:italic}.agr .agk{color:var(--ok);font-weight:700}
+/* Estación espacial */
+.hud{border:1px solid var(--pri);background:rgba(7,10,28,.85);margin-bottom:16px;box-shadow:0 0 22px rgba(43,224,255,.18)}
+.hudh{display:flex;justify-content:space-between;padding:8px 12px;background:rgba(43,224,255,.14);border-bottom:1px solid var(--pri);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pri)}
+.hudb{display:flex;gap:14px;align-items:center;padding:14px}.hudb .radar{color:var(--pri);flex:none}
+.tele{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tele div{border-left:2px solid var(--pri);padding-left:8px}.tele span{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.tele b{font-size:1.15rem}
+.seq{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(43,224,255,.2);padding:12px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.seq .t{flex:1;min-width:0;display:flex;flex-direction:column}.seq .t b{letter-spacing:.04em}.seq .t span{color:var(--mut);font-size:.84rem}
+.led{width:12px;height:12px;border-radius:50%;background:#26425a;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.15)}.led.go{background:var(--ok);box-shadow:0 0 10px var(--ok)}.led.done{background:var(--pri);box-shadow:0 0 8px var(--pri)}
+.mod{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(43,224,255,.2);padding:12px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.mod .code{font-size:.68rem;letter-spacing:.12em;color:var(--pri);width:46px;flex:none;white-space:nowrap}.mod .t{flex:1;min-width:0;display:flex;flex-direction:column}.mod .t span{font-size:.8rem;color:var(--mut)}
+.mod .stt{font-size:.62rem;letter-spacing:.12em;padding:3px 6px;border:1px solid var(--mut);color:var(--mut);flex:none}.mod .stt.ok{border-color:var(--ok);color:var(--ok)}.mod .stt.on{border-color:var(--pri);color:var(--pri)}
+/* Holograma */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.wk div{text-align:center;font-size:.72rem;color:var(--mut)}.wk i{display:block;margin:4px auto 0;width:28px;height:28px;border-radius:10px;border:1px solid rgba(92,242,230,.35);background:rgba(255,255,255,.04)}
+.wk .on i{background:linear-gradient(135deg,#5cf2e6,#b48cff);border-color:transparent;box-shadow:0 0 12px rgba(92,242,230,.55)}.wk .hoy{color:var(--pri);font-weight:800}.wk .hoy i{outline:2px solid var(--pri);outline-offset:2px}
+.hrow{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid rgba(92,242,230,.18);padding:12px 0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.hrow:last-child{border-bottom:0}
+.hexi{width:42px;height:46px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,rgba(92,242,230,.35),rgba(255,92,220,.3));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);color:#fff}
+.hrow .t{flex:1;min-width:0;display:flex;flex-direction:column}.hrow .t span{color:var(--mut);font-size:.85rem}
+.hx{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hxb{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(155,184,255,.14),rgba(92,242,230,.05) 60%,rgba(255,92,220,.08));border:1px solid rgba(92,242,230,.4);font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.hxb b{font-size:.92rem;overflow-wrap:anywhere}.hxb span{font-size:.78rem;color:var(--mut)}.hxb>div{color:var(--pri)}
 </style>
 </head>
 <body>
@@ -446,7 +579,7 @@ function hoyTheme2(lay,c,T,pr){
    plan:`<div class="card"><h3 style="margin-bottom:6px">Tareas de hoy</h3>${T.map(t=>`<button class="pill" onclick="${t.act}">${ic(t.ic)} ${esc(t.t)}</button>`).join('')}</div>`}}
  if(lay==='bento'){const v=vDueAll();return {hero:`<div class="bl big"><div><h2>${saludoHoy()}</h2><div class="mut">${fechaHoy()}</div><div class="mut sm" style="margin-top:4px">Nivel ${S.level}</div></div><div style="color:var(--pri)">${ring(pr,88,9)}</div></div>`,
    plan:`<div class="bento"><button class="bl" onclick="${T[0].act}"><span class="mut sm">Repaso</span><b class="nn">${c.d.length}</b><span class="mut sm">pendientes</span></button><button class="bl" onclick="vVoc()"><span class="mut sm">Vocabulario</span><b class="nn">${v}</b><span class="mut sm">tarjetas</span></button>${c.n?`<button class="bl wide" onclick="teach('${c.n.u.id}')"><span class="mut sm">Siguiente lección · ${c.n.u.l}</span><b>${esc(c.n.u.t)}</b><span class="mut sm">${esc(c.n.why)}</span></button>`:''}<button class="bl" onclick="go('practicar')"><span class="mut sm">Producción</span><b>Escribir o hablar</b></button><button class="bl" onclick="vReal()"><span class="mut sm">Exámenes reales</span><b>Cambridge</b></button></div>`}}
- return null}
+ return hoyTheme3(lay,c,T,pr)}
 function hoyThemed(c){const k=S.set.skin,lay=(SKINCFG[k]||{}).hoy;if(!lay||k==='clasico')return null;
  const T=hoyTasks(c.d,c.n),pr=c.pr,cur=ORD.indexOf(S.level);
  const stops=T.map((t,i)=>`<button class="stop" onclick="${t.act}"><span class="dot">${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('');
@@ -463,7 +596,36 @@ function hoyThemed(c){const k=S.set.skin,lay=(SKINCFG[k]||{}).hoy;if(!lay||k==='
  if(lay==='summit'){const x=20+210*pr/100,y=140-114*pr/100;return {hero:`<div class="summit"><svg viewBox="0 0 320 160" role="img" aria-label="Progreso ${pr}%"><polygon points="0,160 0,130 60,70 100,100 160,30 230,20 290,100 320,120 320,160" fill="#121c36" opacity=".9"/><polygon points="160,30 230,20 205,48 185,40 175,56" fill="#fff" opacity=".9"/><polyline points="20,140 90,112 150,70 200,40 230,26" fill="none" stroke="#ffb86b" stroke-width="3" stroke-dasharray="6 6"/><circle cx="${x}" cy="${y}" r="7" fill="#ffb86b" stroke="#fff" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${x}" y2="${y-26}" stroke="#fff" stroke-width="3"/><polygon points="${x},${y-26} ${x+18},${y-20} ${x},${y-14}" fill="#ff5a5f"/></svg><div class="row" style="justify-content:space-between"><b>Altitud ${pr*40} m</b><span class="mut sm">cumbre: 4000 m</span></div></div>`,
   plan:`<div class="card"><h3>Campamentos de hoy</h3><div class="routel">${T.map((t,i)=>`<button class="stop" onclick="${t.act}"><span class="dot">C${i+1}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div></div>`};}
  if(lay==='cards')return null;return null}
+/* Arcade, Gaceta, Cómic, Agenda de piel, Estación espacial y Holograma */
+function semanaEstudio(){const now=new Date(),dow=(now.getDay()+6)%7;return [...Array(7)].map((_,i)=>{const d=new Date(now.getTime()-(dow-i)*864e5).toISOString().slice(0,10);return {d,on:S.hist.some(h=>h.d===d),hoy:i===dow,l:'LMXJVSD'[i]}})}
+function hoyTheme3(lay,c,T,pr){const hora=new Date().toTimeString().slice(0,5),wk=semanaEstudio(),dias=wk.filter(x=>x.on).length;
+ if(lay==='arcade'){const pts=Object.values(S.stats).reduce((a,s)=>a+s.ok,0)*10;
+  return {hero:`<div class="arc"><div class="arch"><span>Puntos</span><span>Mundo</span></div><div class="arch big"><span>${String(pts).padStart(6,'0')}</span><span>${S.level}</span></div><div class="arch"><span>Temario superado</span><span>${pr}%</span></div><div class="hp" role="img" aria-label="${pr}% dominado"><i style="width:${pr}%"></i></div></div>`,
+   plan:`<div class="card"><h3>Select stage</h3>${T.map((t,i)=>`<button class="arcb" onclick="${t.act}"><span class="pfx">▶</span><b>${esc(t.t)}</b><span>${esc(t.s)}</span></button>`).join('')}<div class="press blink">Pulsa una fase para empezar</div></div>`}}
+ if(lay==='paper'){const lead=c.n?T.find(t=>t.l):T[0],rest=T.filter(t=>t!==lead);
+  return {hero:`<div class="gz"><div class="gzm">The Ascenso Gazette</div><div class="gzd"><span>${fechaHoy()}</span><span>Edición ${S.level}</span><span>${pr}% dominado</span></div></div>`,
+   plan:`<button class="gza gzlead" onclick="${lead.act}"><span class="kick">${c.n?'Lección del día · '+c.n.u.l:'Portada'}</span><h2>${esc(lead.t)}</h2><p>${esc(lead.s)}. Seguir leyendo →</p></button><div class="gzcols">${rest.map(t=>`<button class="gza" onclick="${t.act}"><h4>${esc(t.t)}</h4><p>${esc(t.s)}</p></button>`).join('')}</div>`}}
+ if(lay==='comic'){const col=['','blue','','red'];
+  return {hero:`<div class="cmx"><div class="cp w red" style="cursor:default"><span class="cap">Viñeta 1</span><div class="bub">¡${saludoHoy()}! Hoy toca inglés de nivel ${S.level}.</div><div><span class="pow">${pr}%</span> <span>del temario dominado</span></div></div></div>`,
+   plan:`<div class="cmx">${T.map((t,i)=>`<button class="cp ${i===0&&T.length%2===0?'':i===0?'w':''} ${col[i%4]}" onclick="${t.act}"><span class="cap">#${i+2}</span>${i===0?'<span class="boom">¡YA!</span>':''}<b>${esc(t.t)}</b><span>${esc(t.s)}</span></button>`).join('')}</div>`}}
+ if(lay==='diary'){const f=new Date(),hh=['09:00','11:30','17:00','20:00'];
+  return {hero:`<div class="dia"><div class="dian">${f.getDate()}</div><div><div class="diaw">${f.toLocaleDateString('es-ES',{weekday:'long'})}</div><div class="mut">${f.toLocaleDateString('es-ES',{month:'long',year:'numeric'})}</div><div class="mut sm">Nivel ${S.level} · ${pr}% del temario</div></div><span class="cinta" aria-hidden="true"></span></div>`,
+   plan:`<div class="card"><h3>Para hoy</h3>${T.map((t,i)=>`<button class="dih" onclick="${t.act}"><span class="h">${hh[i%4]}</span><span class="tx"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span></button>`).join('')}<p class="mut sm" style="margin:10px 0 0;font-style:italic">Nota: ${dias} ${dias===1?'día':'días'} de estudio esta semana.</p></div>`}}
+ if(lay==='mission')return {hero:`<div class="hud"><div class="hudh"><span>Control de misión</span><span>${hora}</span></div><div class="hudb"><div class="radar">${ring(pr,92,6)}</div><div class="tele"><div><span>Nivel</span><b>${S.level}</b></div><div><span>Repaso</span><b>${c.d.length}</b></div><div><span>Días / semana</span><b>${dias}</b></div><div><span>Vocabulario</span><b>${vDueAll()}</b></div></div></div></div>`,
+   plan:`<div class="card"><h3>Secuencia de hoy</h3>${T.map((t,i)=>`<button class="seq" onclick="${t.act}"><span class="led ${i===0?'go':''}"></span><span class="t"><b>T-${T.length-i} · ${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div>`};
+ if(lay==='week')return {hero:`<div class="hero" style="display:block"><h2>${saludoHoy()}</h2><div class="mut">${fechaHoy()} · nivel ${S.level} · ${pr}% dominado</div><div class="wk" aria-label="Días de estudio esta semana">${wk.map(x=>`<div class="${x.on?'on':''} ${x.hoy?'hoy':''}">${x.l}<i></i></div>`).join('')}</div></div>`,
+   plan:`<div class="card">${T.map(t=>`<button class="hrow" onclick="${t.act}"><span class="hexi">${ic(t.ic)}</span><span class="t"><b>${esc(t.t)}</b><span>${esc(t.s)}</span></span>${ic('right')}</button>`).join('')}</div>`};
+ return null}
+function unitList2(us,L,lay){
+ if(lay==='stages')return `<div class="stg">${us.map((u,i)=>{const p=unitPct(u);return `<button class="stgb ${p>=70?'done':''}" onclick="teach('${u.id}')"><span class="n">FASE ${ORD.indexOf(L)+1}-${i+1}</span><b>${esc(u.t)}</b><span class="st">${p>=70?'SUPERADA':p?p+'%':'NUEVA'}</span></button>`}).join('')}</div>`;
+ if(lay==='index')return `<div class="gzi"><div class="gzih">Índice de lecciones · ${L}</div>${us.map(u=>{const p=unitPct(u);return `<button class="gzr" onclick="teach('${u.id}')"><span class="n">${esc(u.t)}</span><span class="dl"></span><span class="pg ${p>=70?'ok':''}">${p>=70?'Dominada':p?p+'%':'Nueva'}</span></button>`}).join('')}</div>`;
+ if(lay==='panels')return `<div class="cmx">${us.map((u,i)=>{const p=unitPct(u);return `<button class="cp" onclick="teach('${u.id}')"><span class="cap">#${i+1}</span>${p>=70?'<span class="boom">¡HECHO!</span>':''}<b>${esc(u.t)}</b><span>${p?p+'% · ':''}${u.q.length} ejercicios</span></button>`}).join('')}</div>`;
+ if(lay==='agenda')return us.map((u,i)=>{const p=unitPct(u);return `<button class="agr" onclick="teach('${u.id}')"><span class="agn">${String(i+1).padStart(2,'0')}</span><span class="t"><b>${esc(u.t)}</b><span>${p>=70?'Dominada':p?p+'% hecho':u.q.length+' ejercicios'}</span></span><span class="agk">${p>=70?'✓':''}</span></button>`}).join('');
+ if(lay==='modules')return us.map((u,i)=>{const p=unitPct(u);return `<button class="mod" onclick="teach('${u.id}')"><span class="code">MOD ${String(i+1).padStart(2,'0')}</span><span class="t"><b>${esc(u.t)}</b><span>${u.q.length} ejercicios${p?' · '+p+'%':''}</span></span><span class="stt ${p>=70?'ok':p?'on':''}">${p>=70?'ACOPLADO':p?'EN CURSO':'EN ESPERA'}</span></button>`}).join('');
+ if(lay==='hex')return `<div class="hx">${us.map(u=>{const p=unitPct(u);return `<button class="hxb" onclick="teach('${u.id}')"><div>${ring(p,44,5)}</div><b>${esc(u.t)}</b><span>${p>=70?'Dominada':u.q.length+' ejercicios'}</span></button>`}).join('')}</div>`;
+ return null}
 function unitList(us,L){const k=S.set.skin,lay=(SKINCFG[k]||{}).learn||'';
+ {const x=unitList2(us,L,lay);if(x)return x}
  if(lay==='shelf')return spines(us,true)+`<p class="mut sm">Toca un libro para abrir la lección. Dorado = dominada.</p>`;
  if(lay==='route')return `<div class="routel">${us.map((u,i)=>{const p=unitPct(u);return `<button class="stop" onclick="teach('${u.id}')"><span class="dot">${p>=70?ic('check'):i+1}</span><span class="t"><b>${esc(u.t)}</b><span>${p?p+'% · ':''}${u.q.length} ejercicios</span></span>${ic('right')}</button>`}).join('')}</div>`;
  if(lay==='board')return `<div class="hero board" style="margin:0"><div style="width:100%"><div class="bh"><span>LECCIONES · ${L}</span><span>PUERTA</span></div>${us.map((u,i)=>{const p=unitPct(u);return `<button class="brow" onclick="teach('${u.id}')"><span>${String(8+i).padStart(2,'0')}:00</span><span class="c2">${esc(u.t.toUpperCase())}</span><span>${L}${i+1}</span><span class="c4 ${p>=70?'ok':''}">${p>=70?'COMPLETA':p?p+'%':'ABIERTA'}</span></button>`}).join('')}</div></div>`;
@@ -835,10 +997,10 @@ function vStats(){
  <li><b>Mucho inglés comprensible.</b> Fuera de la app, lee y escucha cosas que entiendas casi del todo (series con subtítulos en inglés, libros graduados).</li></ul></details>
  <div class="card"><h3>Últimas sesiones</h3>${S.hist.length?`<table class="t">${S.hist.slice(-8).reverse().map(h=>`<tr><td class="mut">${h.d}</td><td>${esc(h.t)}</td><td style="text-align:right">${h.pct}%</td></tr>`).join('')}</table>`:'<p class="mut">Sin sesiones todavía.</p>'}</div>`)}
 /* ================= AJUSTES ================= */
-const SKINS={"clasico": ["Clásico", "#2f6fed", "#f3f5fb", "Claro u oscuro con color a elegir"], "aula": ["Aula", "#f4cf4d", "#1d3a2e", "Pizarra con cuadrícula y bordes de tiza"], "cuaderno": ["Cuaderno", "#2b4fb8", "#fbf7ec", "Hojas de cuaderno con renglones y margen"], "londres": ["Londres", "#c8102e", "#e9edf3", "Menú como línea de metro y ruta de estaciones"], "aeropuerto": ["Aeropuerto", "#ffb300", "#0a0e14", "Panel de salidas, tarjetas de embarque y menú inferior"], "terminal": ["Terminal", "#39ff7a", "#030804", "Consola verde con ventanas y menú inferior"], "postal": ["Postal", "#b3261e", "#f2e8d0", "Postales con sello y menú inferior"], "biblioteca": ["Biblioteca", "#e0b04c", "#24160f", "Madera, lomos de libro y letra con serifa"], "montana": ["Montaña", "#ffb86b", "#1b2a49", "Cumbres al atardecer, cristal y menú inferior"], "tokio": ["Tokio de noche", "#3cf0ff", "#05061a", "Neón y lluvia, línea del tiempo y menú inferior"], "aurora": ["Aurora boreal", "#3dffb0", "#050b1a", "Cielo con auroras, cristal y anillo de progreso"], "liquido": ["Cristal líquido", "#6c4cf6", "#f3e8ff", "Burbujas de color, cristal y bloques; menú tipo dock"]};
-const SKINCFG={clasico:{},aula:{nav:'bottom',card:'tiza',hoy:'chalk',title:'Aula 3'},cuaderno:{nav:'bottom',card:'renglon',hoy:'notebook',title:'Mi cuaderno'},londres:{nav:'bottom',card:'top',hoy:'route',learn:'route',title:'Ascenso Underground'},aeropuerto:{nav:'bottom',card:'ticket',hoy:'board',learn:'board',title:'ASCENSO · TERMINAL 1'},terminal:{nav:'bottom',card:'window',hoy:'console',learn:'console',title:'ascenso@aula:~$'},postal:{nav:'bottom',card:'postcard',hoy:'postcards',title:'Correos Ascenso'},biblioteca:{nav:'bottom',card:'spine',hoy:'shelf',learn:'shelf',title:'Biblioteca Ascenso'},montana:{nav:'bottom',card:'glass',hoy:'summit',learn:'route',title:'Ascenso · Cumbre'},tokio:{nav:'bottom',card:'neonedge',hoy:'timeline',learn:'timeline',title:'ASCENSO · 東京'},aurora:{nav:'bottom',card:'glass',hoy:'ring',title:'Aurora'},liquido:{nav:'dock',card:'glass',hoy:'bento',title:'Ascenso'}};
+const SKINS={"clasico": ["Clásico", "#2f6fed", "#f3f5fb", "Claro u oscuro con color a elegir"], "aula": ["Aula", "#f4cf4d", "#1d3a2e", "Pizarra con cuadrícula y bordes de tiza"], "cuaderno": ["Cuaderno", "#2b4fb8", "#fbf7ec", "Hojas de cuaderno con renglones y margen"], "londres": ["Londres", "#c8102e", "#e9edf3", "Menú como línea de metro y ruta de estaciones"], "aeropuerto": ["Aeropuerto", "#ffb300", "#0a0e14", "Panel de salidas, tarjetas de embarque y menú inferior"], "terminal": ["Terminal", "#39ff7a", "#030804", "Consola verde con ventanas y menú inferior"], "postal": ["Postal", "#b3261e", "#f2e8d0", "Postales con sello y menú inferior"], "biblioteca": ["Biblioteca", "#e0b04c", "#24160f", "Madera, lomos de libro y letra con serifa"], "montana": ["Montaña", "#ffb86b", "#1b2a49", "Cumbres al atardecer, cristal y menú inferior"], "tokio": ["Tokio de noche", "#3cf0ff", "#05061a", "Neón y lluvia, línea del tiempo y menú inferior"], "aurora": ["Aurora boreal", "#3dffb0", "#050b1a", "Cielo con auroras, cristal y anillo de progreso"], "liquido": ["Cristal líquido", "#6c4cf6", "#f3e8ff", "Burbujas de color, cristal y bloques; menú tipo dock"], "arcade": ["Arcade", "#3dff8a", "#120b2e", "Píxeles y neón: marcador de puntos y selección de fases"], "gaceta": ["Gaceta", "#8b1a1a", "#f7f3ea", "Periódico: portada con titulares e índice de lecciones"], "comic": ["Cómic", "#e8263b", "#ffe27a", "Viñetas con bocadillos, trama de puntos y bordes gruesos"], "piel": ["Agenda de piel", "#a8231b", "#fbf6ea", "Agenda de cuero: página del día por horas y cinta marcapáginas"], "espacial": ["Estación espacial", "#2be0ff", "#070a1c", "Control de misión con telemetría y módulos"], "holograma": ["Holograma", "#5cf2e6", "#050a14", "Cristal iridiscente, semana de estudio y menú en píldora"]};
+const SKINCFG={clasico:{},aula:{nav:'bottom',card:'tiza',hoy:'chalk',title:'Aula 3'},cuaderno:{nav:'bottom',card:'renglon',hoy:'notebook',title:'Mi cuaderno'},londres:{nav:'bottom',card:'top',hoy:'route',learn:'route',title:'Ascenso Underground'},aeropuerto:{nav:'bottom',card:'ticket',hoy:'board',learn:'board',title:'ASCENSO · TERMINAL 1'},terminal:{nav:'bottom',card:'window',hoy:'console',learn:'console',title:'ascenso@aula:~$'},postal:{nav:'bottom',card:'postcard',hoy:'postcards',title:'Correos Ascenso'},biblioteca:{nav:'bottom',card:'spine',hoy:'shelf',learn:'shelf',title:'Biblioteca Ascenso'},montana:{nav:'bottom',card:'glass',hoy:'summit',learn:'route',title:'Ascenso · Cumbre'},tokio:{nav:'bottom',card:'neonedge',hoy:'timeline',learn:'timeline',title:'ASCENSO · 東京'},aurora:{nav:'bottom',card:'glass',hoy:'ring',title:'Aurora'},liquido:{nav:'dock',card:'glass',hoy:'bento',title:'Ascenso'},arcade:{nav:'bottom',card:'pixel',hoy:'arcade',learn:'stages',title:'ASCENSO ARCADE'},gaceta:{nav:'bottom',card:'rule',hoy:'paper',learn:'index',title:'The Ascenso Gazette'},comic:{nav:'bottom',card:'vineta',hoy:'comic',learn:'panels',title:'¡ASCENSO!'},piel:{nav:'bottom',card:'hoja',hoy:'diary',learn:'agenda',title:'Mi agenda de inglés'},espacial:{nav:'bottom',card:'panel',hoy:'mission',learn:'modules',title:'ESTACIÓN ASCENSO'},holograma:{nav:'pill',card:'holo',hoy:'week',learn:'hex',title:'Ascenso'}};
 const ACC={ocean:'#2f6fed',forest:'#1f9d6b',sunset:'#e0662a',violet:'#7c4dff'};
-function setS(k,v){S.set[k]=v;save();applySet();vSettings()}
+function setS(k,v){S.set[k]=v;save();applySet();renderNav();vSettings()}
 function vSettings(){
  show(`<h2 style="margin-bottom:12px">Ajustes</h2>
  <div class="card"><h3>Tema de la aplicación</h3><p class="mut sm">Cada tema cambia colores, formas y tipografía.</p><div class="grid2">${Object.entries(SKINS).map(([k,v])=>`<button class="gt" style="padding:10px;background:${v[2]};color:${v[1]};border:3px solid ${S.set.skin===k?v[1]:'transparent'};gap:4px" onclick="setS('skin','${k}')"><span style="display:flex;gap:4px"><i style="width:22px;height:22px;border-radius:50%;background:${v[1]}"></i><i style="width:22px;height:22px;border-radius:50%;background:${v[2]};border:2px solid ${v[1]}"></i></span><b style="font-size:.9rem">${v[0]}</b><span style="font-size:.7rem;opacity:.85;line-height:1.25;text-align:left">${v[3]}</span></button>`).join('')}</div></div>
