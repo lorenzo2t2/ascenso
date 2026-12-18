@@ -1,13 +1,13 @@
 {
- "versionCode": 23,
- "versionName": "2.4.0",
+ "versionCode": 24,
+ "versionName": "2.4.1",
  "apk": "Ascenso.apk",
- "size": 45401553,
- "sha256": "8bcab64de78e76555101549b2522ce09e4bb42e1788ace5f2d224dcd0aaaca5a",
+ "size": 45401764,
+ "sha256": "320aabcb9216099809a90442d130a8381d41bf635de72ef640ed31afcc16929e",
  "notes": [
-  "Lecciones y ejercicios relacionados por regla; correcciones de inglés y ayuda al fallar",
-  "Audio natural incluido sin conexión; borradores guardados y micrófono detenido al salir",
-  "Avance de nivel coherente y diagnóstico progresivo; examen con preguntas nuevas y práctica escrita y oral",
-  "Diez lecciones nuevas en A2 y B1; títulos completos y progreso sin rachas ni confeti"
+  "Repetir una lección terminada ya funciona de principio a fin",
+  "las partes bien hechas ya no salen como «Necesita repaso»",
+  "el diagnóstico usa preguntas distintas del examen final",
+  "Progreso ya no repite filas"
  ]
 }

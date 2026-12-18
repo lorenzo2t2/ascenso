@@ -367,6 +367,8 @@ let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 S=S||{};
 Object.assign(S,{level:S.level||'B1',placed:!!S.placed,done:S.done||{},part:S.part||{},cards:S.cards||{},stats:S.stats||{},hist:S.hist||[],real:S.real||[]});
 S.passed=S.passed||{};S.assess=S.assess||{};S.wdraft=S.wdraft||{};
+/* Las estadísticas antiguas usaban el título de la unidad; ahora se guardan por id. Se unen para no duplicar filas. */
+Object.keys(S.stats).forEach(k=>{if(U.some(u=>u.id===k))return;const u=U.find(x=>x.t===k);if(!u)return;const a=S.stats[k],b=S.stats[u.id]||{ok:0,n:0};S.stats[u.id]={ok:a.ok+b.ok,n:a.n+b.n};delete S.stats[k]});
 S.set=Object.assign({theme:'auto',accent:'ocean',font:1,rate:.9,voice:'',skin:'clasico'},S.set||{});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
@@ -490,16 +492,19 @@ function partsOf(u){
   });
  }return P}
 function shortTitle(t){return t.replace(': casi igual que en español, pero más fácil','').replace('Negativas: necesitamos un ayudante (do / does)','Negar con do y does').replace('Preguntas: el ayudante va delante','Preguntar con do y does').replace('¿Para qué sirve el ','Uso del ').replace(/\?$/,'')}
-function partSt(id){const p=S.part[id];if(!p||p.v!==2){const u=U.find(z=>z.id===id),all=S.done[id]&&S.done[id].best>=u.q.length;S.part[id]={v:2,d:{},q:{}};if(all)partsOf(u).forEach((_,i)=>S.part[id].d[i]=1)}return S.part[id]}
+function partSt(id){let p=S.part[id];const u=U.find(z=>z.id===id),perfect=S.done[id]&&S.done[id].best>=u.q.length;
+ if(!p||p.v!==2){p=S.part[id]={v:2,d:{},q:{}};if(perfect)partsOf(u).forEach((x,i)=>{p.d[i]=1;if(x.k==='e')p.q[i]=x.qi.length})}
+ else if(perfect&&!Object.keys(p.q).length){const P=partsOf(u);if(P.every((_,i)=>p.d[i]))P.forEach((x,i)=>{if(x.k==='e')p.q[i]=x.qi.length})}
+ return p}
 
 function nextPart(id,P){const p=partSt(id);for(let i=0;i<P.length;i++)if(!p.d[i])return i;return -1}
 function teach(id){const u=U.find(x=>x.id===id);tab='aprender';renderNav();document.body.classList.remove('focus');
  const P=partsOf(u),p=partSt(id),nx=nextPart(id,P),all=nx<0,mins=P.reduce((a,x)=>a+x.min,0),hecho=P.filter((_,i)=>p.d[i]).length;
  show(`<div class="row" style="margin-bottom:10px"><button class="icon" onclick="go('aprender')" aria-label="Volver">${ic('left')}</button><span class="lv ${u.l}">${u.l}</span><span class="sp"></span><span class="chip">${hecho}/${P.length} partes</span></div>
  <div class="card"><h2 style="margin-bottom:4px">${esc(u.t)}</h2><p class="mut sm">${P.length} partes cortas · unos ${mins} minutos en total. Puedes parar al terminar cualquier parte: tu avance se guarda.</p>
- <div class="parts">${P.map((x,i)=>`<button class="pt ${p.d[i]?'ok':i===nx?'now':''}" onclick="parte('${id}',${i},0)"><span class="pd">${p.d[i]?ic('check'):i+1}</span><span class="t"><b style="white-space:normal;overflow-wrap:anywhere">${esc(x.t)}</b><span>${x.sub} · ≈${x.min} min${p.d[i]&&x.k==='e'?' · '+((p.q[i]||0)/x.qi.length>=.7?'Dominada':'Necesita repaso'):''}</span></span>${i===nx?ic('right'):''}</button>`).join('')}</div></div>
+ <div class="parts">${P.map((x,i)=>`<button class="pt ${p.d[i]?'ok':i===nx?'now':''}" onclick="parte('${id}',${i},0)"><span class="pd">${p.d[i]?ic('check'):i+1}</span><span class="t"><b style="white-space:normal;overflow-wrap:anywhere">${esc(x.t)}</b><span>${x.sub} · ≈${x.min} min${p.d[i]&&x.k==='e'&&p.q[i]!==undefined?' · '+((p.q[i]||0)/x.qi.length>=.7?'Dominada':'Necesita repaso'):''}</span></span>${i===nx?ic('right'):''}</button>`).join('')}</div></div>
  <details class="card chuleta"><summary>Chuleta: el tema en un vistazo</summary>${u.teach}<p class="mut sm">${ic('vol')} Toca un ejemplo en cursiva para oírlo.</p></details>
- <div class="actionbar"><div><button class="btn pri block" onclick="${all?`delete S.part['${id}'];save();parte('${id}',0,0)`:`parte('${id}',${nx},${p.cursor&&p.cursor.k===nx?p.cursor.s:0})`}">${all?'Repetir la lección desde el principio':nx===0?'Empezar · Parte 1 de '+P.length:'Continuar · Parte '+(nx+1)+' de '+P.length}</button></div></div>`)}
+ <div class="actionbar"><div><button class="btn pri block" onclick="${all?`S.part['${id}']={v:2,d:{},q:{}};save();parte('${id}',0,0)`:`parte('${id}',${nx},${p.cursor&&p.cursor.k===nx?p.cursor.s:0})`}">${all?'Repetir la lección desde el principio':nx===0?'Empezar · Parte 1 de '+P.length:'Continuar · Parte '+(nx+1)+' de '+P.length}</button></div></div>`)}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('.ex');if(x)speak(x.textContent)});
 const clase=teach;
 const PROF=['Fíjate bien en esto:','Vamos con esto:','Mira este caso:','Esto es importante:','Y ahora esto:'];
@@ -673,7 +678,7 @@ function finish(){
  <div class="row"><button class="btn pri" onclick="go('hoy')">Volver a Hoy</button><button class="btn" onclick="go('progreso')">Ver progreso</button></div>`);
  run=null}
 /* ================= DIAGNÓSTICO ================= */
-function placement(){const items=ORD.flatMap(L=>assessmentItems(L,true));startRun(items,'Diagnóstico orientativo',{placement:true,exam:true})}
+function placement(){const items=ORD.flatMap(L=>unitsOf(L).flatMap(u=>u.q.map((q,i)=>({u,q,i}))).filter(x=>['mc','gap'].includes(x.q.k)).sort(()=>Math.random()-.5).slice(0,6));startRun(items,'Diagnóstico orientativo',{placement:true,exam:true})}
 function estimatedLevel(log){let level='A2';for(const L of ORD){const a=log.filter(x=>x.u.l===L);if(a.length<6||a.filter(x=>x.ok).length<5)break;level=L}return level}
 function placementEnd(){const log=run.log,lvl=estimatedLevel(log);S.level=lvl;S.placed=true;save();run=null;renderNav();
  show(`<div class="card"><h2>Nivel orientativo: ${lvl}</h2><p>La ruta exige una base consistente en los niveles anteriores. Esta prueba no evalúa tu escritura ni tu expresión oral.</p><table class="t">${ORD.map(L=>{const a=log.filter(x=>x.u.l===L);return `<tr><td>${L}</td><td>${a.length?a.filter(x=>x.ok).length+' / '+a.length:'Sin evaluar'}</td></tr>`}).join('')}</table><p class="mut">Si necesitas empezar antes, elige tu nivel en Ajustes. Es una orientación interna, no una acreditación oficial.</p><button class="btn pri" onclick="go('hoy')">Ver mi plan</button></div>`)}
