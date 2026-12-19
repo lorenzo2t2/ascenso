@@ -1,10 +1,11 @@
 {
- "versionCode": 32,
- "versionName": "2.9.2",
+ "versionCode": 33,
+ "versionName": "2.9.3",
  "apk": "Ascenso.apk",
- "size": 20473374,
- "sha256": "aacd305c3eb34d528ac3e6f0402c73f66421636ea792aff2f682f6ad229caf37",
+ "size": 20474216,
+ "sha256": "0a9759fe29e19fbf3a22939c74144309e6875a2dc9b9e8fde8fee79585ff4e1e",
  "notes": [
-  "La app ocupa aún menos (unos 27 MB): se quedan las dos voces británicas, mujer y hombre. Si usabas una voz americana, pasa a la británica del mismo género"
+  "Ajustes reorganizados por apartados: Aspecto, Voz, Nivel y ejercicios, Recordatorios, Copia de seguridad y Actualizaciones",
+  "Nueva opción en Ajustes para responder tocando opciones o escribiendo"
  ]
 }
