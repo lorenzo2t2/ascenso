@@ -1,10 +1,13 @@
 {
- "versionCode": 29,
- "versionName": "2.8.1",
+ "versionCode": 30,
+ "versionName": "2.9.0",
  "apk": "Ascenso.apk",
- "size": 55674715,
- "sha256": "69d2690814f7e4692ffbbe62cc3ea40f6c4f8da484660063645cdee8e43318f0",
+ "size": 90668156,
+ "sha256": "01c5f59b1e013c944510d40802e1102ac30dc88459d6e59be3977fb235cb76fd",
  "notes": [
-  "Al escribir una respuesta, la pantalla sube sola para que veas la frase y lo que escribes encima del teclado"
+  "Historias y diálogos con audio: toca una palabra para ver qué significa",
+  "Conversaciones reales: eliges o dices tu respuesta y te explica por qué funciona",
+  "Frases útiles con repaso espaciado",
+  "En los ejercicios puedes tocar las opciones en vez de escribir"
  ]
 }
