@@ -902,7 +902,9 @@ let mockN=15;
 function mock(L,n){const items=U.filter(u=>u.l===L).flatMap(u=>u.q.map((q,i)=>({u,q,i}))).sort(()=>Math.random()-.5).slice(0,n||15);startRun(items,'Simulacro '+L,{timer:items.length*60,exam:true})}
 /* ================= MOTOR DE EJERCICIOS ================= */
 const fmt=s=>Math.max(0,Math.floor(s/60))+':'+String(Math.max(0,s%60)).padStart(2,'0');
-const NV={'uk-f1':'Británico · mujer','uk-m':'Británico · hombre','us-f1':'Americano · mujer','us-m':'Americano · hombre'};
+const NV={'uk-f1':'Británico · mujer','uk-m':'Británico · hombre'};
+/* Las voces americanas se quitaron en la 2.9.2 para que la app ocupe menos: quien las tenía pasa a la británica del mismo género. */
+if(S.set&&/^us-/.test(S.set.vid||'')){S.set.vid=S.set.vid==='us-m'?'uk-m':'uk-f1';save()}
 const ABASE=((window.AscensoApp||location.host==='lorenzo2t2.github.io')?'':'https://lorenzo2t2.github.io/ascenso/')+'audio/';
 const AEXT=window.AscensoApp?'.ogg':'.mp3'; /* la app lleva el audio en Opus (menos de la mitad de tamaño); la web, en MP3 */
 function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
@@ -1209,7 +1211,7 @@ window.__srRes=json=>{srOn=false;srUI('idle');let alts=[];try{alts=JSON.parse(js
  $('#pres').innerHTML=`<p><b>${bestA.score}%</b> · ${msg}</p><p class="mut sm">He entendido: «${esc(bestA.h)}»</p><p class="mut sm">El reconocimiento de voz no es un profesor: si una palabra sale en rojo varias veces, compárala con el audio lento.</p>`}
 
 /* ================= OTRAS FORMAS DE APRENDER ================= */
-const PARTNER={'uk-f1':'uk-m','uk-m':'uk-f1','us-f1':'us-m','us-m':'us-f1'};
+const PARTNER={'uk-f1':'uk-m','uk-m':'uk-f1'};
 const myVid=()=>S.set.vid===undefined?'uk-f1':S.set.vid;
 let seqTok=0,srHook=null,srLabel=null;
 /* Reproduce con una voz concreta y avisa al terminar (para encadenar frases). */

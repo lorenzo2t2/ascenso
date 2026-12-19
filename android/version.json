@@ -1,10 +1,10 @@
 {
- "versionCode": 31,
- "versionName": "2.9.1",
+ "versionCode": 32,
+ "versionName": "2.9.2",
  "apk": "Ascenso.apk",
- "size": 40525506,
- "sha256": "cc1f8b7d1ddc24b4fdcbb8613217b1949fddbaefe781e05668e48c2589860936",
+ "size": 20473374,
+ "sha256": "aacd305c3eb34d528ac3e6f0402c73f66421636ea792aff2f682f6ad229caf37",
  "notes": [
-  "La app ocupa menos de la mitad (de 91 a 40 MB): el audio va comprimido con la misma voz y claridad"
+  "La app ocupa aún menos (unos 27 MB): se quedan las dos voces británicas, mujer y hombre. Si usabas una voz americana, pasa a la británica del mismo género"
  ]
 }
