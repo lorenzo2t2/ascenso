@@ -1,10 +1,13 @@
 {
- "versionCode": 27,
- "versionName": "2.7.0",
+ "versionCode": 28,
+ "versionName": "2.8.0",
  "apk": "Ascenso.apk",
- "size": 45419102,
- "sha256": "6bf7472978ba41806513fb497c4477b0549fda62fce9547495b3b5ddf3159183",
+ "size": 55674429,
+ "sha256": "8e88cebeb85f580801b4f4b51d1aebc7b06d38cc66c0a9200e9ef04fdef6a469",
  "notes": [
-  "Cuatro interfaces modernas: Nítido, Medianoche, Tonal y Suave, cada una con su pantalla Hoy y su lista de lecciones"
+  "Copia de seguridad automática: en la copia de Google y cada día en Descargas/Ascenso, y al reinstalar se recupera sola",
+  "Pronunciación: dices la frase y la app marca qué palabras se entienden (100 frases)",
+  "Revisión de escritura más completa: estructura, conectores y 30 errores típicos más",
+  "19 lecciones de ampliación (sobre todo B2, C1 y C2) y simulacro completo de 40 preguntas"
  ]
 }

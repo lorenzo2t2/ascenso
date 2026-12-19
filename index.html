@@ -583,24 +583,33 @@ body:has(> .actionbar){padding-bottom:140px}
 <script src="curriculum.js"></script>
 <script src="content-review.js"></script>
 <script src="lessons-new.js"></script>
+<script src="lessons-extra.js"></script>
 <script src="assessment-bank.js"></script>
+<script src="pronunciacion.js"></script>
 <script>
 /* ================= ESTADO Y AJUSTES ================= */
 const KEY='ascenso-v2';
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+/* Al reinstalar, Android devuelve la copia del progreso (archivo de la app); se recupera si la web está vacía. */
+if(!S&&window.AscensoApp&&AscensoApp.bkLoad){try{const o=JSON.parse(AscensoApp.bkLoad()||'null');if(o&&typeof o==='object'&&o.cards){S=o;localStorage.setItem(KEY,JSON.stringify(S))}}catch(e){}}
 S=S||{};
 Object.assign(S,{level:S.level||'B1',placed:!!S.placed,done:S.done||{},part:S.part||{},cards:S.cards||{},stats:S.stats||{},hist:S.hist||[],real:S.real||[]});
 S.passed=S.passed||{};S.assess=S.assess||{};S.wdraft=S.wdraft||{};
 /* Las estadísticas antiguas usaban el título de la unidad; ahora se guardan por id. Se unen para no duplicar filas. */
 Object.keys(S.stats).forEach(k=>{if(U.some(u=>u.id===k))return;const u=U.find(x=>x.t===k);if(!u)return;const a=S.stats[k],b=S.stats[u.id]||{ok:0,n:0};S.stats[u.id]={ok:a.ok+b.ok,n:a.n+b.n};delete S.stats[k]});
 S.set=Object.assign({theme:'auto',accent:'ocean',font:1,rate:.9,voice:'',skin:'clasico'},S.set||{});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let bkT=0;
+/* Además del almacenamiento de la web, se guarda una copia en la app (copia de Google) y una al día en Descargas/Ascenso. */
+function bkMirror(){bkT=0;if(!(window.AscensoApp&&AscensoApp.bkSave))return;try{const j=JSON.stringify(S);AscensoApp.bkSave(j);const d=today();if(localStorage.getItem('ascenso-bkday')!==d&&AscensoApp.bkDaily(j))localStorage.setItem('ascenso-bkday',d)}catch(e){}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!bkT)bkT=setTimeout(bkMirror,1500)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&bkT){clearTimeout(bkT);bkMirror()}});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?,;]+$/,'').trim();
 const expandNegatives=s=>s.replace(/\b(doesn|don|didn|isn|aren|wasn|weren|haven|hasn|hadn|wouldn|shouldn|couldn|mustn)['’]?t\b/gi,(m,b)=>({doesn:'does not',don:'do not',didn:'did not',isn:'is not',aren:'are not',wasn:'was not',weren:'were not',haven:'have not',hasn:'has not',hadn:'had not',wouldn:'would not',shouldn:'should not',couldn:'could not',mustn:'must not'})[b.toLowerCase()]).replace(/\bcan['’]?t\b/gi,'cannot').replace(/\bwon['’]?t\b/gi,'will not');
 const answerEq=(a,b)=>norm(expandNegatives(a))===norm(expandNegatives(b));
 const nd=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
 const today=()=>new Date().toISOString().slice(0,10);
 const ORD=['A2','B1','B2','C1','C2'];
 const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
@@ -631,7 +640,7 @@ function renderNav(){setTimeout(updBar,0);{const tb=document.querySelector('.top
 let curHome=false;
 let backFn=null;
 window.__back=function(){if(run){quitRun();return true}if(backFn){const f=backFn;backFn=null;f();return true}if(!curHome){go('hoy');return true}return false};
-function show(html){stopAudio();stopRecording();document.querySelector('body > .actionbar')?.remove();curHome=false;backFn=null;const v=$('#view');v.className='';v.innerHTML=html;const actions=v.querySelector('.actionbar');if(actions)document.body.appendChild(actions);void v.offsetWidth;v.className='view';window.scrollTo(0,0)}
+function show(html){stopAudio();stopRecording();srStop();document.querySelector('body > .actionbar')?.remove();curHome=false;backFn=null;const v=$('#view');v.className='';v.innerHTML=html;const actions=v.querySelector('.actionbar');if(actions)document.body.appendChild(actions);void v.offsetWidth;v.className='view';window.scrollTo(0,0)}
 function go(t,s){if(run&&run.iv)clearInterval(run.iv);if(rIv){clearInterval(rIv);rIv=null}run=null;document.body.classList.remove('focus');tab=t;sub=s||null;renderNav();({hoy:vHoy,aprender:vLearn,practicar:vPractice,progreso:vStats,ajustes:vSettings})[t](s);remSync()}
 /* ================= HOY ================= */
 function nextUnit(){
@@ -644,10 +653,10 @@ function vHoy(){
  let h=THM?THM.hero:`<div class="hero">${ring(pr,92,9)}<div><h2>Plan de hoy</h2><div class="mut">Unos 20–30 minutos · ${pr}% del temario dominado</div></div></div>`;
  if(UPD.avail||UPD.state!=='idle')h+=updCard();
  if(!S.placed)h+=`<div class="card"><h3>Empieza con un diagnóstico</h3><p class="mut">Hasta 30 preguntas, de A2 a C2 para ajustar tu ruta. Un buen profesor evalúa antes de enseñar.</p><div class="row"><button class="btn pri" onclick="placement()">Hacer el diagnóstico</button><button class="btn ghost" onclick="S.placed=true;save();go('hoy')">Saltar</button></div></div>`;
- h+=THM?THM.plan:`<div class="card plan"><button class="tile" onclick="${d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')"}"><div class="ico">${ic('refresh')}</div><div class="t"><b>1 · Repaso</b><span class="mut">${d.length?d.length+' ejercicios pendientes de repasar':'Nada pendiente hoy'}</span></div>${ic('right')}</button>
+ h+=THM?THM.plan:`<div class="card plan"><button class="tile" onclick="${d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')"}"><div class="ico">${ic('refresh')}</div><div class="t"><b>1 · Repaso</b><span class="mut">${d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes')+' de repasar':'Nada pendiente hoy'}</span></div>${ic('right')}</button>
  ${n?`<button class="tile" onclick="teach('${n.u.id}')"><div class="ico" style="--c:var(--${n.u.l.toLowerCase()})">${ic(unitIcon(n.u))}</div><div class="t"><b>2 · ${esc(n.u.t)}</b><span class="mut">${n.u.l} · ${n.why}</span></div>${ic('right')}</button>`:''}
  <button class="tile" onclick="go('practicar')"><div class="ico">${ic('pen')}</div><div class="t"><b>3 · Producción</b><span class="mut">Escritura o speaking, 2–3 veces por semana</span></div>${ic('right')}</button>
- ${vDueAll()?`<button class="tile" onclick="vVoc()"><div class="ico">${ic('book')}</div><div class="t"><b>Vocabulario</b><span class="mut">${vDueAll()} tarjetas para repasar hoy</span></div>${ic('right')}</button>`:''}</div>`;
+ ${vDueAll()?`<button class="tile" onclick="vVoc()"><div class="ico">${ic('book')}</div><div class="t"><b>Vocabulario</b><span class="mut">${pl(vDueAll(),'tarjeta','tarjetas')} para repasar hoy</span></div>${ic('right')}</button>`:''}</div>`;
  h+=remAsk();
  if(finalReady(S.level)&&!S.passed[S.level])h+=`<div class="card"><button class="tile" onclick="lvSel='${S.level}';go('aprender')"><div class="ico">${ic('target')}</div><div class="t"><b>Examen final ${S.level} desbloqueado</b><span class="mut">Apruébalo para pasar al siguiente nivel</span></div>${ic('right')}</button></div>`;
  const w=weak();if(w.length)h+=`<div class="card"><h3>Puntos débiles</h3><p class="mut">Menos del 70 % de aciertos:</p><div class="row" style="margin-top:6px">${w.slice(0,5).map(x=>`<span class="chip">${esc(x.c)} · ${x.p}%</span>`).join('')}</div></div>`;
@@ -656,9 +665,9 @@ function vHoy(){
  show(h);curHome=true}
 
 /* ================= HOY Y APRENDER POR TEMA ================= */
-function hoyTasks(d,n){const t=[{t:'Repaso',s:d.length?d.length+' ejercicios pendientes':'Nada pendiente hoy',act:d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')",ic:'refresh'}];
+function hoyTasks(d,n){const t=[{t:'Repaso',s:d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes'):'Nada pendiente hoy',act:d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')",ic:'refresh'}];
  if(n)t.push({t:n.u.t,s:n.u.l+' · '+n.why,act:"teach('"+n.u.id+"')",l:n.u.l,ic:unitIcon(n.u)});
- t.push({t:'Producción',s:'Escritura o speaking',act:"go('practicar')",ic:'pen'});const v=vDueAll();if(v)t.push({t:'Vocabulario',s:v+' tarjetas para repasar',act:'vVoc()',ic:'book'});return t}
+ t.push({t:'Producción',s:'Escritura o speaking',act:"go('practicar')",ic:'pen'});const v=vDueAll();if(v)t.push({t:'Vocabulario',s:pl(v,'tarjeta','tarjetas')+' para repasar',act:'vVoc()',ic:'book'});return t}
 const fechaHoy=()=>{const f=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return f.charAt(0).toUpperCase()+f.slice(1)};
 const SPC=['#8a3b2e','#2f5d4a','#3b4f8a','#7a5a1f','#5d2f6e','#2d6a73'];
 function spines(us,wrap){return `<div class="shelf ${wrap?'wrap':''}">${us.map((u,i)=>`<button class="spine ${unitPct(u)>=70?'done':''}" style="height:${120+((i*37)%5)*16}px;background:${SPC[i%SPC.length]}" onclick="teach('${u.id}')" aria-label="${esc(u.t)}">${esc(u.t)}</button>`).join('')}</div>`}
@@ -747,7 +756,8 @@ let lvSel=null;
 function vLearn(){const L=lvSel||S.level,us=unitsOf(L);
  show(`<div class="seg">${ORD.map(x=>`<button class="${x===L?'on':''}" onclick="lvSel='${x}';vLearn()">${x}</button>`).join('')}</div>
  <div class="card"><div class="row"><div class="t"><h2>${LV[L].n}</h2><div class="mut">${LV[L].d}</div></div><span class="sp"></span><div style="color:var(--${L.toLowerCase()})">${ring(mastery(L),56,6)}</div></div>
- ${finalCard(L,us)}<div style="margin-top:8px">${unitList(us,L)||us.map(u=>{const p=unitPct(u);return `<button class="tile" onclick="teach('${u.id}')" style="--c:var(--${L.toLowerCase()})"><div class="ico">${ic(unitIcon(u))}</div><div class="t"><b>${esc(u.t)}</b><div class="row" style="gap:8px"><div class="bar"><i style="width:${p}%"></i></div><span class="mut sm">${p?p+'%':u.q.length+' ejercicios'}</span></div></div>${ic('right')}</button>`}).join('')}</div></div>`)}
+ ${finalCard(L,us)}<div style="margin-top:8px">${uList(us.filter(u=>!u.x),L)}</div>${us.some(u=>u.x)?`<h3 style="margin:22px 0 2px">Ampliación</h3><p class="mut sm" style="margin:0 0 10px">Lecciones extra para practicar más. Opcionales: no hacen falta para el examen final.</p><div>${uList(us.filter(u=>u.x),L)}</div>`:''}</div>`)}
+function uList(us,L){return unitList(us,L)||us.map(u=>{const p=unitPct(u);return `<button class="tile" onclick="teach('${u.id}')" style="--c:var(--${L.toLowerCase()})"><div class="ico">${ic(unitIcon(u))}</div><div class="t"><b>${esc(u.t)}</b><div class="row" style="gap:8px"><div class="bar"><i style="width:${p}%"></i></div><span class="mut sm">${p?p+'%':u.q.length+' ejercicios'}</span></div></div>${ic('right')}</button>`}).join('')}
 /* ================= LECCIÓN POR PARTES ================= */
 function teachSteps(u){const d=document.createElement('div');d.innerHTML=u.teach;const out=[];
  [...d.children].forEach(el=>{if(el.tagName==='TABLE'){el.querySelectorAll('tr').forEach(tr=>out.push('<table>'+tr.outerHTML+'</table>'))}else if(el.tagName==='UL'||el.tagName==='OL'){el.querySelectorAll('li').forEach(li=>out.push('<p>'+li.innerHTML+'</p>'))}else out.push(el.outerHTML)});
@@ -834,8 +844,8 @@ function partEnd(r,ok,n,pct){if(r.log.length){ok=r.log.filter(x=>x.ok&&!x.rep).l
 
 /* ================= EXAMEN FINAL DE NIVEL ================= */
 const PASS=70;
-function finalReady(L){return unitsOf(L).every(u=>S.done[u.id])}
-function finalCard(L,us){const p=S.passed[L],ready=finalReady(L),left=us.filter(u=>!S.done[u.id]).length,nx=ORD[ORD.indexOf(L)+1];
+function finalReady(L){return unitsOf(L).filter(u=>!u.x).every(u=>S.done[u.id])}
+function finalCard(L,us){const p=S.passed[L],ready=finalReady(L),left=us.filter(u=>!u.x&&!S.done[u.id]).length,nx=ORD[ORD.indexOf(L)+1];
  return `<div class="card" style="background:var(--surf2);margin:12px 0 0;box-shadow:none"><div class="row"><div class="ico" style="--c:var(--${L.toLowerCase()})">${ic('target')}</div><div class="t" style="flex:1"><b>Examen final ${L}</b><div class="mut sm">${p?'Aprobado el '+p.d+' ('+p.pct+'%)':ready?'20 preguntas del banco de evaluación, sin ayudas. Con '+PASS+'% o más '+(nx?'pasas a '+nx+'.':'completas el programa.'):'Completa las '+left+' unidades que te faltan para desbloquearlo.'}</div></div></div>
  <p class="mut sm">Práctica de escritura: ${S.assess[L]?.w?.score>=4?'registrada':'pendiente'} · Práctica oral: ${S.assess[L]?.s?.score>=4?'registrada':'pendiente'}. Las rúbricas son autoevaluaciones, no una certificación oficial.</p><div class="row"><button class="btn sm" onclick="wLvl='${L}';vWrite()">Escritura ${L}</button><button class="btn sm" onclick="sLvl='${L}';vSpeak()">Speaking ${L}</button></div>
  <button class="btn ${p?'':'pri'} block" style="margin-top:10px" ${ready?'':'disabled'} onclick="finalExam('${L}')">${p?'Repetir examen':'Hacer el examen final'}</button></div>`}
@@ -871,13 +881,15 @@ function vPractice(){const d=dueList().length,e=errList().length;
  <button class="gt" onclick="dictMix()"><div class="ico">${ic('phones')}</div><b>Dictado</b><span class="mut sm">Oído y ortografía</span></button>
  <button class="gt" onclick="vExam()"><div class="ico">${ic('clock')}</div><b>Simulacro</b><span class="mut sm">Con cronómetro</span></button>
  <button class="gt" onclick="vWrite()"><div class="ico">${ic('pen')}</div><b>Escritura</b><span class="mut sm">Con rúbrica</span></button>
+ <button class="gt" onclick="vPron()"><div class="ico">${ic('mic')}</div><b>Pronunciación</b><span class="mut sm">La app te escucha</span></button>
  <button class="gt" onclick="vSpeak()"><div class="ico">${ic('mic')}</div><b>Speaking</b><span class="mut sm">Grábate</span></button>
  <button class="gt" style="grid-column:1/-1" onclick="vReal()"><div class="row"><div class="ico">${ic('file')}</div><div><b>Exámenes reales</b><br><span class="mut sm">Pruebas oficiales de Cambridge con hoja de respuestas y corrección</span></div></div></button></div></div>`)}
 function dictMix(){const L=S.level;let items=U.filter(u=>u.l===L||u.l===ORD[Math.max(0,ORD.indexOf(L)-1)]).flatMap(u=>u.q.map((q,i)=>({u,q,i}))).filter(x=>x.q.k==='dic'||x.q.k==='lis');items=items.sort(()=>Math.random()-.5).slice(0,10);startRun(items,'Escucha y dictado',{})}
 function vExam(){tab='practicar';renderNav();
- show(`<div class="row" style="margin-bottom:10px"><button class="icon" onclick="go('practicar')" aria-label="Volver">${ic('left')}</button><h2>Simulacro</h2></div><div class="card"><p class="mut">15 ejercicios mezclados, 1 minuto por ejercicio, sin pistas ni explicaciones hasta el final.</p>
- ${ORD.map(L=>`<button class="tile" style="--c:var(--${L.toLowerCase()})" onclick="mock('${L}')"><div class="ico">${ic('clock')}</div><div class="t"><b>${LV[L].n}</b><span class="mut">${LV[L].d}</span></div>${ic('right')}</button>`).join('')}</div>`)}
-function mock(L){const items=U.filter(u=>u.l===L).flatMap(u=>u.q.map((q,i)=>({u,q,i}))).sort(()=>Math.random()-.5).slice(0,15);startRun(items,'Simulacro '+L,{timer:items.length*60,exam:true})}
+ show(`<div class="row" style="margin-bottom:10px"><button class="icon" onclick="go('practicar')" aria-label="Volver">${ic('left')}</button><h2>Simulacro</h2></div><div class="card"><div class="seg">${[[15,'Rápido · 15'],[40,'Completo · 40']].map(([n,l])=>`<button class="${mockN===n?'on':''}" onclick="mockN=${n};vExam()">${l}</button>`).join('')}</div><p class="mut">${mockN} ejercicios mezclados de todo el nivel, 1 minuto por ejercicio, sin pistas ni explicaciones hasta el final.${mockN>15?' Reserva unos 40 minutos sin interrupciones, como en el examen.':''}</p>
+ ${ORD.map(L=>`<button class="tile" style="--c:var(--${L.toLowerCase()})" onclick="mock('${L}',mockN)"><div class="ico">${ic('clock')}</div><div class="t"><b>${LV[L].n}</b><span class="mut">${LV[L].d}</span></div>${ic('right')}</button>`).join('')}</div>`)}
+let mockN=15;
+function mock(L,n){const items=U.filter(u=>u.l===L).flatMap(u=>u.q.map((q,i)=>({u,q,i}))).sort(()=>Math.random()-.5).slice(0,n||15);startRun(items,'Simulacro '+L,{timer:items.length*60,exam:true})}
 /* ================= MOTOR DE EJERCICIOS ================= */
 const fmt=s=>Math.max(0,Math.floor(s/60))+':'+String(Math.max(0,s%60)).padStart(2,'0');
 const NV={'uk-f1':'Británico · mujer','uk-m':'Británico · hombre','us-f1':'Americano · mujer','us-m':'Americano · hombre'};
@@ -1050,13 +1062,63 @@ const RULES=[
 [/\b(a|an|the) (the)\b|\b(\w{3,})\s+\3\b/i,'Parece que hay una palabra repetida seguida.'],
 [/ {2,}/,'Hay espacios dobles.'],
 [/(^|[.!?]\s+)[a-z]/,'Alguna frase empieza con minúscula.'],
-[/\b(very|really) (good|nice)\b.*\b\1 \2\b/i,'Repites «very good/nice»; busca sinónimos (excellent, lovely…).']
+[/\b(very|really) (good|nice)\b.*\b\1 \2\b/i,'Repites «very good/nice»; busca sinónimos (excellent, lovely…).'],
+[/\bpeople (is|was|has)\b/i,'People es plural: «people are / were / have».'],
+[/\bit depend\b|\bit's depend\b/i,'Se dice «it depends».'],
+[/\bmore (big|small|cheap|fast|old|young|long|short|easy|happy|good|bad)\b/i,'Comparativo de adjetivos cortos: bigger, cheaper, easier… (y better, worse).'],
+[/\bmore (happier|bigger|smaller|cheaper|easier|older|younger|faster|richer)\b/i,'No se junta more con -er: «happier», no «more happier».'],
+[/\bthe most (big|good|bad|small|cheap|easy)\b/i,'Superlativo: the biggest, the best, the worst…'],
+[/\bassist(ed|ing)? (to|at) (the |a )?(class|classes|meeting|conference|lesson|course|concert)/i,'«Asistir a» es attend: «attend the meeting». Assist significa ayudar.'],
+[/\b(say|says|said) (me|him|her|us|them)\b/i,'Con persona se usa tell: «tell me», «she told him».'],
+[/\b(go|goes|went|come|comes|came|get|got|arrive|arrived) to home\b/i,'Home no lleva to: «go home», «get home».'],
+[/\bin (monday|tuesday|wednesday|thursday|friday|saturday|sunday|the weekend)\b/i,'Días de la semana con on: «on Monday», «at/on the weekend».'],
+[/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|april|june|july|august|september|october|november|december)\b/,'Los días y los meses se escriben con mayúscula en inglés.'],
+[/\b(english|spanish|spain|french|german|europe|european|british|american)\b/,'Idiomas, países y nacionalidades van con mayúscula: English, Spain…'],
+[/\bif (I|you|he|she|it|we|they) will\b/i,'Tras if (condición) no se usa will: «if it rains, we will stay».'],
+[/\bI am born\b|\bI'm born\b/i,'Se dice «I was born».'],
+[/\b(a|an) (information|advice|news|furniture|homework|luggage)\b/i,'Es incontable: no lleva a/an (some information, a piece of advice).'],
+[/\ba (apple|hour|idea|example|interesting|important|old|honest|email|other|opinion|answer|interview|experience|easy|amazing|awful|umbrella)\b/i,'Delante de sonido vocal se usa an: an idea, an hour, an example.'],
+[/\ban (university|uniform|european|useful|one|unique|user)\b/i,'Si la palabra empieza por sonido «iu» o «u» de «one», se usa a: a university, a useful tip.'],
+[/\b(have|has|haven't|hasn't) (went|saw|did|took|came|ate|wrote|spoke|broke|gave|drank|began|knew)\b/i,'Con have/has va el participio: gone, seen, done, taken, written…'],
+[/\bwait (you|him|her|me|us|them)\b/i,'Se dice «wait for you».'],
+[/\blisten (music|the radio|me|him|her|us|them|songs)\b/i,'Listen lleva to: «listen to music».'],
+[/\barrive(d|s)? to\b/i,'Arrive no lleva to: «arrive in» (ciudad, país) o «arrive at» (lugar concreto).'],
+[/\bmarried with\b/i,'Se dice «married to».'],
+[/\b(everybody|everyone|nobody|somebody|someone) (are|have|were)\b/i,'Everybody, nobody… van con el verbo en singular: «everybody is».'],
+[/\bdespite of\b/i,'Se dice «despite» o «in spite of», nunca «despite of».'],
+[/\blook(ing)? forward to (meet|see|hear|visit|work)\b/i,'Tras «look forward to» va -ing: «looking forward to seeing you».'],
+[/\b(want|wants|wanted) that (you|he|she|they|we|I)\b/i,'Se dice «I want you to come», no «I want that you…».'],
+[/\bfor (go|do|make|see|study|learn|buy|get|improve|travel|play|watch|read|check|pass|meet)\b/i,'Para expresar finalidad se usa to: «to learn», no «for learn».'],
+[/\b(enjoy|enjoyed|avoid|avoided|finish|finished|mind|consider|considered|keep|kept) to\b/i,'Estos verbos van seguidos de -ing: «enjoy reading», «avoid going».'],
+[/\bactually\b/i,'Ojo, falso amigo: actually significa «en realidad». «Actualmente» es currently o nowadays.'],
+[/\bsensible\b/i,'Ojo, falso amigo: sensible significa «sensato». «Sensible» en español es sensitive.'],
+[/\beventually\b/i,'Ojo, falso amigo: eventually significa «al final». «Eventualmente» es possibly.'],
+[/\bthe (life|society|nature|love|people) (is|are) (very|so|really)?/i,'Hablando en general no se usa the: «Life is…», «Society has…».']
 ];
 function checkRules(tx){const out=[];RULES.forEach(([re,msg])=>{const m=tx.match(re);if(m)out.push({msg,ex:(m[0]||'').trim().slice(0,40)})});return out}
+const LINKERS=['however','moreover','furthermore','in addition','firstly','secondly','finally','in conclusion','to sum up','on the other hand','on the one hand','although','because','therefore','as a result','for example','for instance','whereas','while','despite','nevertheless','also','besides','consequently','in my opinion','what is more','not only','even though','overall','to begin with','first of all','then','so'];
+function wStruct(L,tx,task){const paras=tx.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean),sents=tx.split(/[.!?]+(?:\s|$)/).map(x=>x.trim()).filter(x=>x.split(/\s+/).length>2),
+ low=' '+tx.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ')+' ',used=LINKERS.filter(k=>low.includes(' '+k+' ')),words=(tx.toLowerCase().match(/[a-z']+/g)||[]),
+ avg=sents.length?Math.round(words.length/sents.length):0,longS=sents.filter(x=>x.split(/\s+/).length>35).length,
+ formal=/ensayo|informe|formal|crítica|discurso|reseña/i.test(task),contr=(tx.match(/\b\w+'(t|s|re|ll|ve|d|m)\b/gi)||[]).length,
+ ttr=words.length?new Set(words).size/words.length:0,needP=ORD.indexOf(L)>=1?3:1,needK=[2,3,4,5,6][ORD.indexOf(L)];
+ const tips=[];
+ if(paras.length<needP)tips.push(`Divide el texto en al menos ${needP} párrafos (introducción, desarrollo y cierre): ahora tiene ${paras.length}.`);
+ if(used.length<needK)tips.push(`Usa más conectores variados (${needK} o más en ${L}): ahora hay ${used.length}. Prueba con ${LINKERS.filter(k=>!used.includes(k)).slice(0,4).join(', ')}.`);
+ if(longS)tips.push(`Hay ${longS} ${longS===1?'frase muy larga':'frases muy largas'} (más de 35 palabras): pártelas para que se lean mejor.`);
+ if(avg&&avg<8&&ORD.indexOf(L)>=2)tips.push('Tus frases son muy cortas para este nivel: une ideas con which, although, whereas…');
+ if(formal&&contr)tips.push(`Es un texto formal: evita las contracciones (${contr}). Escribe «do not», «it is»…`);
+ return {paras:paras.length,used,avg,ttr,tips}}
+function wEstimate(L,n,W,st,errs){const c=Math.max(0,Math.min(5,n>=W.min&&n<=W.max?5:n>=W.min*.8&&n<=W.max*1.2?3:1)),
+ o=Math.max(1,Math.min(5,1+(st.paras>=(ORD.indexOf(L)>=1?3:1)?2:0)+Math.min(2,Math.floor(st.used.length/2)))),
+ l=Math.max(1,Math.min(5,5-Math.min(3,errs)-(st.ttr<.45?1:0)));return [['Extensión y tarea',c],['Organización',o],['Lengua',l]]}
 function evalW(L){const W=WRITING[L],tx=$('#wr').value,n=(tx.trim().match(/\S+/g)||[]).length;
  if(n<20){$('#rub').innerHTML='<p class="mut">Escribe al menos 20 palabras.</p>';return}
  const rep={};(tx.toLowerCase().match(/[a-z']{5,}/g)||[]).forEach(w=>rep[w]=(rep[w]||0)+1);const reps=Object.entries(rep).filter(([,c])=>c>=3).map(([w,c])=>w+' ('+c+')');
- $('#rub').innerHTML=`<h3 style="margin-top:16px">Posibles errores detectados</h3>${(()=>{const f=checkRules(tx);return f.length?'<ul>'+f.map(x=>`<li><b>«${esc(x.ex)}»</b>: ${esc(x.msg)}</li>`).join('')+'</ul>':'<p class="mut sm">No he encontrado errores habituales. Eso no garantiza que el texto sea perfecto: repásalo con la rúbrica.</p>'})()}<h3>Comprobaciones automáticas</h3><ul><li>Extensión: ${n} palabras ${n<W.min?'(faltan '+(W.min-n)+')':n>W.max?'(te pasas por '+(n-W.max)+')':'(dentro del objetivo)'}</li><li>Palabras repetidas 3+ veces: ${reps.length?esc(reps.join(', '))+' — busca sinónimos':'ninguna'}</li></ul>
+ const st=wStruct(L,tx,(S.wdraft[L]||{}).task||''),errs=checkRules(tx).filter(x=>!/^Ojo/.test(x.msg)).length,est=wEstimate(L,n,W,st,errs);
+ $('#rub').innerHTML=`<h3 style="margin-top:16px">Estimación automática</h3>${est.map(([k,v])=>`<div class="row" style="gap:10px;margin:4px 0"><span style="width:130px" class="sm">${k}</span><div class="bar" style="flex:1"><i style="width:${v*20}%"></i></div><b class="sm">${v}/5</b></div>`).join('')}<p class="mut sm">Es orientativa: cuenta extensión, párrafos, conectores, variedad de vocabulario y errores típicos. No mide si las ideas son buenas.</p>
+ <h3>Estructura</h3>${st.tips.length?'<ul>'+st.tips.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'<p class="mut sm">Buena estructura: párrafos, conectores y frases de longitud adecuada.</p>'}<p class="mut sm">Conectores que has usado: ${st.used.length?esc(st.used.join(', ')):'ninguno'}.</p>
+ <h3>Posibles errores detectados</h3>${(()=>{const f=checkRules(tx);return f.length?'<ul>'+f.map(x=>`<li><b>«${esc(x.ex)}»</b>: ${esc(x.msg)}</li>`).join('')+'</ul>':'<p class="mut sm">No he encontrado errores habituales. Eso no garantiza que el texto sea perfecto: repásalo con la rúbrica.</p>'})()}<h3>Comprobaciones automáticas</h3><ul><li>Extensión: ${n} palabras ${n<W.min?'(faltan '+(W.min-n)+')':n>W.max?'(te pasas por '+(n-W.max)+')':'(dentro del objetivo)'}</li><li>Palabras repetidas 3+ veces: ${reps.length?esc(reps.join(', '))+' — busca sinónimos':'ninguna'}</li></ul>
  <details open><summary>Frases útiles de este nivel</summary><ul>${W.phrases.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>
  <details><summary>Ejemplo de apertura modelo</summary><p class="passage">${esc(W.model)}</p></details>
  <h3>Revisa con la rúbrica</h3>${RUBRIC.map(r=>`<label class="chk"><input type="checkbox" class="rb"><span>${esc(r)}</span></label>`).join('')}
@@ -1087,6 +1149,49 @@ async function recToggle(){if(rec){rec.stop();return}const token=++recToken;
 function doneS(L){if(!$('#spoken')?.checked){alert('Primero practica al menos un minuto y confirma tu autoevaluación.');return}const k=[...document.querySelectorAll('.rb')].filter(c=>c.checked).length;
  S.assess[L]=S.assess[L]||{};S.assess[L].s={score:k,d:today()};S.hist.push({d:today(),t:'Speaking '+L+' (autoevaluación)',pct:k*20,n:5});save();$('#player').insertAdjacentHTML('beforeend',`<p role="status">Práctica guardada: ${k}/5 criterios autoevaluados.</p>`)}
 
+
+/* ================= PRONUNCIACIÓN ================= */
+/* Escuchas la frase, la dices y el reconocimiento de voz marca qué palabras se han entendido. */
+let pLvl=null,pIdx=0,srOn=false,srWeb=null;
+const SRW=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const srAvail=()=>window.AndroidSR?(()=>{try{return AndroidSR.available()}catch(e){return false}})():!!SRW;
+function pTok(s){return expandNegatives(s.toLowerCase().replace(/[’']/g,"'")).replace(/'(s|re|ll|ve|d|m)\b/g,' $1').replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean)}
+/* Alinea palabra a palabra (subsecuencia común más larga): devuelve qué palabras de la frase se han oído. */
+function pAlign(target,heard){const a=pTok(target),b=pTok(heard),n=a.length,m=b.length,L=[...Array(n+1)].map(()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=a[i]===b[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const ok=new Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){ok[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return {ok,score:n?Math.round(100*ok.filter(Boolean).length/n):0}}
+function vPron(){tab='practicar';renderNav();const L=pLvl||S.level,P=PRON[L];if(pIdx>=P.length)pIdx=0;const it=P[pIdx],best=(S.pron||{})[L+'#'+pIdx];
+ show(`<div class="row" style="margin-bottom:10px"><button class="icon" onclick="srStop();go('practicar')" aria-label="Volver">${ic('left')}</button><h2>Pronunciación</h2></div>
+ <div class="seg">${ORD.map(x=>`<button class="${x===L?'on':''}" onclick="srStop();pLvl='${x}';pIdx=0;vPron()">${x}</button>`).join('')}</div>
+ <div class="card"><div class="row"><span class="chip">${pIdx+1} / ${P.length}</span><span class="chip">${esc(it.f)}</span>${best!==undefined?`<span class="chip">Tu mejor: ${best}%</span>`:''}</div>
+ <p id="ptxt" style="font-size:1.35rem;line-height:1.4;margin:14px 0 6px;font-weight:600">${esc(it.t)}</p>
+ <p class="mut sm" style="margin:0 0 12px">${esc(it.tip)}</p>
+ <div class="row"><button class="btn" onclick="speak(PRON['${L}'][${pIdx}].t)">${ic('vol')} Escuchar</button><button class="btn" onclick="speak(PRON['${L}'][${pIdx}].t,.65)">Lento</button></div>
+ <button class="btn pri block" id="pbtn" style="margin-top:12px" onclick="srToggle()" ${srAvail()?'':'disabled'}>${ic('mic')} Decir la frase</button>
+ <div id="pres" role="status" style="margin-top:12px">${srAvail()?'<p class="mut sm">Escúchala primero, pulsa el botón y dila en voz alta. Marcaré en verde las palabras que se entienden.</p>':'<p class="mut sm">Este navegador no reconoce la voz. Usa la app de Android o Chrome. Puedes escuchar la frase y repetirla en voz alta igualmente.</p>'}</div></div>
+ <div class="row" style="justify-content:space-between"><button class="btn" onclick="srStop();pIdx=(pIdx+${P.length-1})%${P.length};vPron()">${ic('left')} Anterior</button><button class="btn" onclick="srStop();pIdx=(pIdx+1)%${P.length};vPron()">Siguiente ${ic('right')}</button></div>`);
+ backFn=()=>{srStop();go('practicar')}}
+function srUI(state){const b=$('#pbtn');if(!b)return;b.innerHTML=state==='idle'?ic('mic')+' Decir la frase':state==='processing'?'Comprobando…':ic('x')+' Escuchando… pulsa para terminar'}
+function srToggle(){if(srOn){srOn=false;if(window.AndroidSR)AndroidSR.stop();else if(srWeb)srWeb.stop();return}
+ stopAudio();srOn=true;srUI('listening');$('#pres').innerHTML='<p class="mut sm">Habla ahora…</p>';
+ if(window.AndroidSR){AndroidSR.listen('en-GB');return}
+ try{srWeb=new SRW();srWeb.lang='en-GB';srWeb.maxAlternatives=5;srWeb.interimResults=false;
+  srWeb.onresult=e=>{const r=e.results[0];__srRes(JSON.stringify([...r].map(x=>x.transcript)))};srWeb.onerror=e=>__srErr(e.error==='not-allowed'?9:e.error==='no-speech'?6:-1);srWeb.onend=()=>{if(srOn){srOn=false;srUI('idle')}};srWeb.start()}catch(e){__srErr(-1)}}
+function srStop(){if(!srOn)return;srOn=false;try{if(window.AndroidSR)AndroidSR.cancel();else if(srWeb)srWeb.abort()}catch(e){}}
+window.__srState=s=>{if(srOn)srUI(s)};
+window.__srErr=c=>{srOn=false;srUI('idle');const el=$('#pres');if(!el)return;
+ el.innerHTML='<p class="sm" style="color:var(--bad)">'+({9:'Necesito permiso para usar el micrófono.',6:'No te he oído. Pulsa el botón y habla cerca del móvil.',7:'No he entendido la frase. Inténtalo otra vez, un poco más despacio.',2:'El reconocimiento de voz necesita conexión o el paquete de inglés sin conexión.',4:'El reconocimiento de voz necesita conexión o el paquete de inglés sin conexión.',5:'No se pudo usar el reconocimiento de voz.',8:'El reconocimiento de voz está ocupado; espera un momento.'}[c]||'No se pudo usar el reconocimiento de voz. Comprueba que tienes instalada la app de Google.')+'</p>'};
+window.__srRes=json=>{srOn=false;srUI('idle');const L=pLvl||S.level,it=PRON[L][pIdx];let alts=[];try{alts=JSON.parse(json)}catch(e){}
+ if(!alts.length){__srErr(7);return}
+ let bestA=null;alts.forEach(h=>{const r=pAlign(it.t,h);if(!bestA||r.score>bestA.score)bestA=Object.assign(r,{h})});
+ const words=it.t.split(/\s+/),tk=words.map(w=>pTok(w).length);let k=0;
+ const marked=words.map((w,i)=>{const n=tk[i];const good=n?bestA.ok.slice(k,k+n).every(Boolean):true;k+=n;return `<span style="color:var(--${good?'ok':'bad'});${good?'':'text-decoration:underline;cursor:pointer'}" ${good?'':`onclick="speakTTS('${esc(w.replace(/[^A-Za-z'’-]/g,'')).replace(/'/g,"\\'")}',.8)"`}>${esc(w)}</span>`}).join(' ');
+ const p=$('#ptxt');if(p)p.innerHTML=marked;
+ S.pron=S.pron||{};const key=L+'#'+pIdx;S.pron[key]=Math.max(S.pron[key]||0,bestA.score);
+ const last=S.hist[S.hist.length-1],t='Pronunciación '+L;if(last&&last.d===today()&&last.t===t){last.pct=Math.round((last.pct*last.n+bestA.score)/(last.n+1));last.n++}else S.hist.push({d:today(),t,pct:bestA.score,n:1});save();
+ const msg=bestA.score>=90?'¡Muy bien! Se te entiende perfectamente.':bestA.score>=70?'Casi. Repite las palabras en rojo (púlsalas para oírlas).':'Inténtalo otra vez: escúchala en lento y repite las palabras en rojo.';
+ $('#pres').innerHTML=`<p><b>${bestA.score}%</b> · ${msg}</p><p class="mut sm">He entendido: «${esc(bestA.h)}»</p><p class="mut sm">El reconocimiento de voz no es un profesor: si una palabra sale en rojo varias veces, compárala con el audio lento.</p>`}
 
 /* ================= PROGRESO ================= */
 function weekCard(){const lim=new Date(Date.now()-6*864e5).toISOString().slice(0,10),h=S.hist.filter(x=>x.d>=lim),days=new Set(h.map(x=>x.d)).size,n=h.reduce((a,x)=>a+(x.n||0),0),avg=h.length?Math.round(h.reduce((a,x)=>a+x.pct,0)/h.length):0;
@@ -1125,11 +1230,11 @@ function vSettings(){
  ${updCard()}
  ${remCard()}
  <div class="card"><h3>Nivel de partida</h3><div class="seg" style="margin-top:8px">${ORD.map(x=>`<button class="${S.level===x?'on':''}" onclick="S.level='${x}';save();vSettings();renderNav()">${x}</button>`).join('')}</div><button class="btn sm" onclick="placement()">Repetir el diagnóstico</button></div>
- <div class="card"><h3>Copia de seguridad</h3><p class="mut sm">Tu progreso se guarda solo en este dispositivo. Si desinstalas la app, se pierde: copia el código y guárdalo (por ejemplo, en una nota).</p>
+ <div class="card"><h3>Copia de seguridad</h3>${window.AscensoApp&&AscensoApp.bkSave?`<p class="mut sm">Tu progreso se copia solo: en la copia de seguridad de Google del móvil (si la tienes activada) y una vez al día en <b>Descargas/Ascenso</b>, que se conserva aunque desinstales la app. Para pasarlo a otro móvil, guarda la copia en un archivo y ábrela allí.</p><div class="row" style="margin-bottom:8px"><button class="btn sm pri" onclick="bkFile()">${ic('down')} Guardar copia en un archivo</button><button class="btn sm" onclick="AscensoApp.bkFromFile()">Restaurar desde archivo</button></div><p class="mut sm">También puedes copiar el código:</p>`:'<p class="mut sm">Tu progreso se guarda solo en este dispositivo. Si borras los datos del navegador, se pierde: copia el código y guárdalo (por ejemplo, en una nota).</p>'}
  <div class="row"><button class="btn sm" onclick="bkExport()">${ic('down')} Exportar</button><button class="btn sm" onclick="bkImport()">Importar</button></div><textarea id="bk" rows="4" style="display:none;margin-top:10px;font-size:.8rem" spellcheck="false"></textarea><div id="bkb" style="margin-top:8px"></div></div>
  <div class="card"><button class="tile" onclick="vReal()"><div class="ico">${ic('file')}</div><div class="t"><b>Exámenes reales</b><span class="mut">Material oficial de Cambridge</span></div>${ic('right')}</button>
  <button class="tile" onclick="vGuide()"><div class="ico">${ic('book')}</div><div class="t"><b>Guía del examen</b><span class="mut">Qué se evalúa en cada nivel</span></div>${ic('right')}</button>
- <button class="tile" onclick="if(confirm('¿Borrar TODO el progreso?')){localStorage.removeItem(KEY);location.reload()}"><div class="ico" style="--c:var(--bad)">${ic('alert')}</div><div class="t"><b>Borrar progreso</b><span class="mut">No se puede deshacer</span></div></button></div>
+ <button class="tile" onclick="if(confirm('¿Borrar TODO el progreso?')){localStorage.removeItem(KEY);localStorage.removeItem('ascenso-bkday');try{AscensoApp.bkSave('')}catch(e){}location.reload()}"><div class="ico" style="--c:var(--bad)">${ic('alert')}</div><div class="t"><b>Borrar progreso</b><span class="mut">No se puede deshacer</span></div></button></div>
  <p class="mut sm" style="text-align:center" id="cnt">Ascenso · ${U.length} unidades · ${U.reduce((a,u)=>a+u.q.length,0)} ejercicios</p>`);fillVoices()}
 function voiceList(){let l=[];
  if(window.AndroidTTS){try{l=JSON.parse(AndroidTTS.voices()).map(v=>({n:v.n,t:v.l.replace('_','-')+(v.o?'':' (requiere conexión)')+(v.q>=400?' · alta calidad':'')}))}catch(e){}}
@@ -1142,7 +1247,10 @@ try{speechSynthesis.onvoiceschanged=fillVoices}catch(e){}
 function bkExport(){const t=$('#bk');t.style.display='block';t.value=JSON.stringify(S);t.select();$('#bkb').innerHTML='<button class="btn sm pri" onclick="bkCopy()">Copiar al portapapeles</button>'}
 function bkCopy(){const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value);$('#bkb').innerHTML='<span class="mut sm">Copiado. Guárdalo en un sitio seguro.</span>'}catch(e){document.execCommand('copy')}}
 function bkImport(){const t=$('#bk');t.style.display='block';t.value='';t.placeholder='Pega aquí el código de tu copia de seguridad';t.focus();$('#bkb').innerHTML='<button class="btn sm pri" onclick="bkApply()">Restaurar</button>'}
-function bkApply(){try{const o=JSON.parse($('#bk').value);if(!o||typeof o!=='object'||!o.cards||!o.stats)throw 0;if(!confirm('Esto reemplaza tu progreso actual. ¿Continuar?'))return;localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(e){$('#bkb').innerHTML='<span style="color:var(--bad)" class="sm">El código no es válido.</span>'}}
+function bkFile(){bkMirror();AscensoApp.bkToFile(JSON.stringify(S),'ascenso-copia-'+today()+'.json')}
+window.__bkSaved=r=>{const b=$('#bkb');if(b)b.innerHTML=r.ok?'<span class="mut sm">Copia guardada.</span>':(r.error==='cancelado'?'':'<span style="color:var(--bad)" class="sm">No se pudo guardar: '+esc(r.error)+'</span>')};
+window.__bkOpened=r=>{if(!r.ok){const b=$('#bkb');if(b&&r.error!=='cancelado')b.innerHTML='<span style="color:var(--bad)" class="sm">No se pudo abrir: '+esc(r.error)+'</span>';return}const t=$('#bk');t.style.display='block';t.value=r.text;bkApply()};
+function bkApply(){try{const o=JSON.parse($('#bk').value);if(!o||typeof o!=='object'||!o.cards||!o.stats)throw 0;if(!confirm('Esto reemplaza tu progreso actual. ¿Continuar?'))return;localStorage.setItem(KEY,JSON.stringify(o));try{AscensoApp.bkSave(JSON.stringify(o))}catch(e){}location.reload()}catch(e){$('#bkb').innerHTML='<span style="color:var(--bad)" class="sm">El código no es válido.</span>'}}
 /* ================= GUÍA DEL EXAMEN ================= */
 const GUIDE={A2:{x:'A2 Key',t:'Entender y usar frases sencillas sobre rutina, familia y necesidades inmediatas.'},B1:{x:'B1 Preliminary',t:'Comprender y producir inglés en situaciones cotidianas: correos, anuncios, conversaciones.'},B2:{x:'B2 First',t:'Argumentar con fluidez, entender textos de actualidad y escribir ensayos, informes y reseñas.'},C1:{x:'C1 Advanced',t:'Uso flexible y preciso en contextos académicos y profesionales, con textos largos y matices.'},C2:{x:'C2 Proficiency',t:'Dominio casi nativo: tono, ironía, registro y estructuras complejas.'}};
 function vGuide(){tab='hoy';renderNav();
