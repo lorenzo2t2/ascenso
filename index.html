@@ -1299,6 +1299,8 @@ function remSnap(){const t=Date.now(),days=[...Array(7)].map((_,k)=>new Date(t+k
  const n=nextUnit();return {day:days[0],due:days.map(d=>ds.filter(x=>x<=d).length),lesson:n?n.u.t:'',level:S.level,pct:mastery(S.level),last:S.hist.reduce((a,h)=>h.d>a?h.d:a,'')}}
 function remSync(){if(REM)try{AscensoApp.remData(JSON.stringify(remSnap()))}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)remSync()});
+function keepVisible(){const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName)||a.type==='range'||a.type==='time')return;const r=a.getBoundingClientRect(),bar=document.querySelector('body > .actionbar'),bt=bar&&bar.getClientRects().length?bar.getBoundingClientRect().top:innerHeight,bot=Math.min(bt,innerHeight)-12;if(r.bottom>bot||r.top<70)window.scrollBy({top:r.bottom>bot?r.bottom-bot+Math.min(80,Math.max(0,bot-r.height-90)):r.top-90,behavior:'smooth'})}
+document.addEventListener('focusin',()=>{setTimeout(keepVisible,350);setTimeout(keepVisible,800)});window.addEventListener('resize',()=>setTimeout(keepVisible,60));if(window.visualViewport)visualViewport.addEventListener('resize',()=>setTimeout(keepVisible,60));
 function remSave(p){const c=Object.assign(remCfg(),p);remMsg='';remSync();AscensoApp.remSet(!!c.on,c.h|0,c.m|0,c.every|0);remRefresh()}
 window.__remPerm=ok=>{if(!ok)remMsg='Sin el permiso de notificaciones no puedo avisarte. Puedes darlo en los ajustes de Android.';remRefresh();if(tab==='hoy'&&!run&&!sub)vHoy()};
 function remTest(){remSync();remMsg=AscensoApp.remTest()?'Aviso enviado: míralo en la barra de notificaciones.':'Android no deja mostrar avisos de Ascenso. Actívalos en los ajustes de Android.';remRefresh()}

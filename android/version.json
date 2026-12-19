@@ -1,13 +1,10 @@
 {
- "versionCode": 28,
- "versionName": "2.8.0",
+ "versionCode": 29,
+ "versionName": "2.8.1",
  "apk": "Ascenso.apk",
- "size": 55674429,
- "sha256": "8e88cebeb85f580801b4f4b51d1aebc7b06d38cc66c0a9200e9ef04fdef6a469",
+ "size": 55674715,
+ "sha256": "69d2690814f7e4692ffbbe62cc3ea40f6c4f8da484660063645cdee8e43318f0",
  "notes": [
-  "Copia de seguridad automática: en la copia de Google y cada día en Descargas/Ascenso, y al reinstalar se recupera sola",
-  "Pronunciación: dices la frase y la app marca qué palabras se entienden (100 frases)",
-  "Revisión de escritura más completa: estructura, conectores y 30 errores típicos más",
-  "19 lecciones de ampliación (sobre todo B2, C1 y C2) y simulacro completo de 40 preguntas"
+  "Al escribir una respuesta, la pantalla sube sola para que veas la frase y lo que escribes encima del teclado"
  ]
 }
