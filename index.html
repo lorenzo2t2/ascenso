@@ -904,11 +904,12 @@ function mock(L,n){const items=U.filter(u=>u.l===L).flatMap(u=>u.q.map((q,i)=>({
 const fmt=s=>Math.max(0,Math.floor(s/60))+':'+String(Math.max(0,s%60)).padStart(2,'0');
 const NV={'uk-f1':'Británico · mujer','uk-m':'Británico · hombre','us-f1':'Americano · mujer','us-m':'Americano · hombre'};
 const ABASE=((window.AscensoApp||location.host==='lorenzo2t2.github.io')?'':'https://lorenzo2t2.github.io/ascenso/')+'audio/';
+const AEXT=window.AscensoApp?'.ogg':'.mp3'; /* la app lleva el audio en Opus (menos de la mitad de tamaño); la web, en MP3 */
 function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
 let curAudio=null;
 function speak(t,rate){rate=rate||S.set.rate;const vid=S.set.vid===undefined?'uk-f1':S.set.vid;
  try{if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}if(window.AndroidTTS){try{AndroidTTS.stop&&AndroidTTS.stop()}catch(e){}}}catch(e){}
- if(vid&&NV[vid]){const a=new Audio(ABASE+vid+'/'+fnv(t)+'.mp3');a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,rate/.9));curAudio=a;
+ if(vid&&NV[vid]){const a=new Audio(ABASE+vid+'/'+fnv(t)+AEXT);a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,rate/.9));curAudio=a;
   a.onerror=()=>{if(curAudio===a){curAudio=null;speakTTS(t,rate)}};a.play().catch(()=>{if(curAudio===a){curAudio=null;speakTTS(t,rate)}});return}
  speakTTS(t,rate)}
 function speakTTS(t,rate){if(window.AndroidTTS){try{AndroidTTS.setVoice(S.set.voice||'');AndroidTTS.speak(t,rate);return}catch(e){}}try{const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=rate;const v=speechSynthesis.getVoices().find(x=>x.name===S.set.voice)||speechSynthesis.getVoices().find(x=>/en-GB/i.test(x.lang))||speechSynthesis.getVoices().find(x=>/^en/i.test(x.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -1213,7 +1214,7 @@ const myVid=()=>S.set.vid===undefined?'uk-f1':S.set.vid;
 let seqTok=0,srHook=null,srLabel=null;
 /* Reproduce con una voz concreta y avisa al terminar (para encadenar frases). */
 function speakV(t,vid,rate,cb){rate=rate||S.set.rate;stopAudio();let done=false;const fin=()=>{if(done)return;done=true;cb&&cb()};
- if(vid&&NV[vid]){const a=new Audio(ABASE+vid+'/'+fnv(t)+'.mp3');a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,rate/.9));curAudio=a;
+ if(vid&&NV[vid]){const a=new Audio(ABASE+vid+'/'+fnv(t)+AEXT);a.preservesPitch=true;a.playbackRate=Math.max(.5,Math.min(2,rate/.9));curAudio=a;
   const fb=()=>{if(curAudio!==a)return;curAudio=null;speakTTS(t,rate);setTimeout(fin,700+t.length*75/rate)};a.onended=()=>{if(curAudio===a)curAudio=null;fin()};a.onerror=fb;a.play().catch(fb);return}
  speakTTS(t,rate);setTimeout(fin,700+t.length*75/rate)}
 function addHist(t,pct){const last=S.hist[S.hist.length-1];if(last&&last.d===today()&&last.t===t){last.pct=Math.round((last.pct*last.n+pct)/(last.n+1));last.n++}else S.hist.push({d:today(),t,pct,n:1});save()}

@@ -1,13 +1,10 @@
 {
- "versionCode": 30,
- "versionName": "2.9.0",
+ "versionCode": 31,
+ "versionName": "2.9.1",
  "apk": "Ascenso.apk",
- "size": 90668156,
- "sha256": "01c5f59b1e013c944510d40802e1102ac30dc88459d6e59be3977fb235cb76fd",
+ "size": 40525506,
+ "sha256": "cc1f8b7d1ddc24b4fdcbb8613217b1949fddbaefe781e05668e48c2589860936",
  "notes": [
-  "Historias y diálogos con audio: toca una palabra para ver qué significa",
-  "Conversaciones reales: eliges o dices tu respuesta y te explica por qué funciona",
-  "Frases útiles con repaso espaciado",
-  "En los ejercicios puedes tocar las opciones en vez de escribir"
+  "La app ocupa menos de la mitad (de 91 a 40 MB): el audio va comprimido con la misma voz y claridad"
  ]
 }
