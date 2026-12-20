@@ -627,6 +627,9 @@ const qid=(u,i)=>u.id+'#'+i;
 function review(id,ok){const c=S.cards[id]||{b:0};c.b=ok?Math.min(5,c.b+1):0;c.due=new Date(Date.now()+BOX[c.b]*864e5).toISOString().slice(0,10);S.cards[id]=c}
 function stopAudio(){if(curAudio){curAudio.pause();curAudio=null}try{speechSynthesis.cancel()}catch(e){}try{if(window.AndroidTTS)AndroidTTS.stop()}catch(e){}}
 const inLvl=u=>ORD.indexOf(u.l)<=ORD.indexOf(S.level);
+/* Repaso sin repeticiones: no junta en la misma tanda dos preguntas con el mismo audio, el mismo texto o la misma frase. Las que se quedan fuera siguen pendientes para la próxima. */
+function revKey(q){return q.s?'s:'+q.s:q.x?'x:'+q.x.slice(0,80):'p:'+String(q.p).toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()+'|'+JSON.stringify(q.k==='ro'?q.a:(q.o?q.o[q.a]:q.a)).toLowerCase()}
+function revList(n){const seen=new Set(),o=[];for(const it of dueList()){const k=revKey(it.q);if(seen.has(k))continue;seen.add(k);o.push(it);if(o.length>=n)break}return o}
 function dueList(){const t=today(),o=[];U.filter(inLvl).forEach(u=>u.q.forEach((q,i)=>{const c=S.cards[qid(u,i)];if(c&&c.due<=t)o.push({u,q,i})}));return o}
 function errList(){const o=[];U.filter(inLvl).forEach(u=>u.q.forEach((q,i)=>{const c=S.cards[qid(u,i)];if(c&&c.b===0)o.push({u,q,i})}));return o}
 const catLabel=k=>U.find(u=>u.id===k)?.t||k;
@@ -660,7 +663,7 @@ function vHoy(){
  let h=THM?THM.hero:`<div class="hero">${ring(pr,92,9)}<div><h2>Plan de hoy</h2><div class="mut">Unos 20–30 minutos · ${pr}% del temario dominado</div></div></div>`;
  if(UPD.avail||UPD.state!=='idle')h+=updCard();
  if(!S.placed)h+=`<div class="card"><h3>Empieza con un diagnóstico</h3><p class="mut">Hasta 30 preguntas, de A2 a C2 para ajustar tu ruta. Un buen profesor evalúa antes de enseñar.</p><div class="row"><button class="btn pri" onclick="placement()">Hacer el diagnóstico</button><button class="btn ghost" onclick="S.placed=true;save();go('hoy')">Saltar</button></div></div>`;
- h+=THM?THM.plan:`<div class="card plan"><button class="tile" onclick="${d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')"}"><div class="ico">${ic('refresh')}</div><div class="t"><b>1 · Repaso</b><span class="mut">${d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes')+' de repasar':'Nada pendiente hoy'}</span></div>${ic('right')}</button>
+ h+=THM?THM.plan:`<div class="card plan"><button class="tile" onclick="${d.length?"startRun(revList(15),'Repaso',{})":"go('aprender')"}"><div class="ico">${ic('refresh')}</div><div class="t"><b>1 · Repaso</b><span class="mut">${d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes')+' de repasar':'Nada pendiente hoy'}</span></div>${ic('right')}</button>
  ${n?`<button class="tile" onclick="teach('${n.u.id}')"><div class="ico" style="--c:var(--${n.u.l.toLowerCase()})">${ic(unitIcon(n.u))}</div><div class="t"><b>2 · ${esc(n.u.t)}</b><span class="mut">${n.u.l} · ${n.why}</span></div>${ic('right')}</button>`:''}
  <button class="tile" onclick="go('practicar')"><div class="ico">${ic('pen')}</div><div class="t"><b>3 · Producción</b><span class="mut">Escritura o speaking, 2–3 veces por semana</span></div>${ic('right')}</button>
  ${vDueAll()?`<button class="tile" onclick="vVoc()"><div class="ico">${ic('book')}</div><div class="t"><b>Vocabulario</b><span class="mut">${pl(vDueAll(),'tarjeta','tarjetas')} para repasar hoy</span></div>${ic('right')}</button>`:''}</div>`;
@@ -672,7 +675,7 @@ function vHoy(){
  show(h);curHome=true}
 
 /* ================= HOY Y APRENDER POR TEMA ================= */
-function hoyTasks(d,n){const t=[{t:'Repaso',s:d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes'):'Nada pendiente hoy',act:d.length?"startRun(dueList().slice(0,15),'Repaso',{})":"go('aprender')",ic:'refresh'}];
+function hoyTasks(d,n){const t=[{t:'Repaso',s:d.length?pl(d.length,'ejercicio pendiente','ejercicios pendientes'):'Nada pendiente hoy',act:d.length?"startRun(revList(15),'Repaso',{})":"go('aprender')",ic:'refresh'}];
  if(n)t.push({t:n.u.t,s:n.u.l+' · '+n.why,act:"teach('"+n.u.id+"')",l:n.u.l,ic:unitIcon(n.u)});
  t.push({t:'Producción',s:'Escritura o speaking',act:"go('practicar')",ic:'pen'});const v=vDueAll();if(v)t.push({t:'Vocabulario',s:pl(v,'tarjeta','tarjetas')+' para repasar',act:'vVoc()',ic:'book'});return t}
 const fechaHoy=()=>{const f=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return f.charAt(0).toUpperCase()+f.slice(1)};
@@ -886,7 +889,7 @@ function vPractice(){const d=dueList().length,e=errList().length;
  <button class="gt" onclick="vConvs()"><div class="ico">${ic('chat')}</div><b>Conversaciones</b><span class="mut sm">Situaciones reales</span></button>
  <button class="gt" style="grid-column:1/-1" onclick="vPhrases()"><div class="row"><div class="ico">${ic('chat')}</div><div><b>Frases útiles</b><br><span class="mut sm">${(()=>{const n=FRASES.reduce((a,t)=>a+frStat(t).due,0);return n?pl(n,'frase para repasar hoy','frases para repasar hoy'):'Las que más se usan, con repaso espaciado'})()}</span></div></div></button></div></div>
  <div class="card"><div class="grid2">
- <button class="gt" onclick="${d?"startRun(dueList().slice(0,15),'Repaso',{})":""}" ${d?'':'style="opacity:.55"'}><div class="ico">${ic('refresh')}</div><b>Repaso</b><span class="mut sm">${d?d+' pendientes':'Al día'}</span></button>
+ <button class="gt" onclick="${d?"startRun(revList(15),'Repaso',{})":""}" ${d?'':'style="opacity:.55"'}><div class="ico">${ic('refresh')}</div><b>Repaso</b><span class="mut sm">${d?d+' pendientes':'Al día'}</span></button>
  <button class="gt" onclick="${e?"vErrors()":""}" ${e?'':'style="opacity:.55"'}><div class="ico" style="--c:var(--bad)">${ic('alert')}</div><b>Mis errores</b><span class="mut sm">${e?e+' por corregir':'Sin errores'}</span></button>
  <button class="gt" onclick="vVoc()"><div class="ico">${ic('book')}</div><b>Vocabulario</b><span class="mut sm">${vDueAll()?vDueAll()+' para repasar':'Tarjetas con voz'}</span></button>
  <button class="gt" onclick="dictMix()"><div class="ico">${ic('phones')}</div><b>Dictado</b><span class="mut sm">Oído y ortografía</span></button>

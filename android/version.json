@@ -1,11 +1,10 @@
 {
- "versionCode": 33,
- "versionName": "2.9.3",
+ "versionCode": 34,
+ "versionName": "2.9.4",
  "apk": "Ascenso.apk",
- "size": 20474216,
- "sha256": "0a9759fe29e19fbf3a22939c74144309e6875a2dc9b9e8fde8fee79585ff4e1e",
+ "size": 20474480,
+ "sha256": "b24ec20a4a18025fc200bd45f25d958f53c06c8ff178da03b7e2e80b580281d8",
  "notes": [
-  "Ajustes reorganizados por apartados: Aspecto, Voz, Nivel y ejercicios, Recordatorios, Copia de seguridad y Actualizaciones",
-  "Nueva opción en Ajustes para responder tocando opciones o escribiendo"
+  "El repaso ya no junta preguntas repetidas: nunca salen dos con el mismo audio, el mismo texto o la misma frase en la misma tanda"
  ]
 }
